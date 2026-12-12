@@ -9,12 +9,15 @@ import { projects } from "@/data/projects";
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.id }));
 }
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = projects.find((x) => x.id === params.slug);
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((x) => x.id === slug);
   return p ? { title: `${p.name} — Damar Tyaga Wistara`, description: p.description } : {};
 }
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const i = projects.findIndex((x) => x.id === params.slug);
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const i = projects.findIndex((x) => x.id === slug);
   if (i < 0) notFound();
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];

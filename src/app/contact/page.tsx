@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Primitives";
 import ContactForm from "@/components/ui/ContactForm";
 import { profile } from "@/data/profile";
-export const metadata: Metadata = { title: "Contact — Damar Tyaga Wistara" };
+export const metadata: Metadata = { title: "Contact — Damar Tyaga Wistara", description: "Whether it's about technology, creative projects, photography, or just exchanging ideas, feel free to reach out." };
 export default function Page() {
   const links = [["GitHub", profile.github], ["Email", profile.email ? `mailto:${profile.email}` : ""], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram], ["Download CV", profile.cv]].filter(([, h]) => h);
   return (

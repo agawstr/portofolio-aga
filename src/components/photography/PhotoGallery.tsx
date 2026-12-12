@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Photo } from "@/types";
@@ -23,8 +23,26 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
   }, [idx, close, step]);
+  // Fokus masuk ke lightbox saat dibuka, dan kembali ke foto asal saat ditutup.
+  const dialog = useRef<HTMLDivElement | null>(null);
+  const isOpen = idx !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const frame = requestAnimationFrame(() => dialog.current?.querySelector("button")?.focus());
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const els = Array.from(dialog.current?.querySelectorAll("button") ?? []);
+      if (!els.length) return;
+      e.preventDefault();
+      const at = els.indexOf(document.activeElement as HTMLButtonElement);
+      els[(at + (e.shiftKey ? -1 : 1) + els.length) % els.length].focus();
+    };
+    window.addEventListener("keydown", trap);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("keydown", trap); opener?.focus(); };
+  }, [isOpen]);
   const cur = idx !== null ? list[idx] : null;
-  let touchX = 0;
+  const touchX = useRef(0);
   return (
     <>
       <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap gap-2">
@@ -35,7 +53,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       </div>
       {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : (
         <motion.div layout className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence initial={false} mode="popLayout">
             {list.map((p, i) => (
               <motion.button layout key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIdx(i)}
                 aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left [break-inside:avoid]">
@@ -50,9 +68,9 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       )}
       <AnimatePresence>
         {cur && (
-          <motion.div role="dialog" aria-modal="true" aria-label={cur.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          <motion.div ref={dialog} role="dialog" aria-modal="true" aria-label={cur.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white" onClick={close}
-            onTouchStart={(e) => { touchX = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 50) step(d > 0 ? -1 : 1); }}>
+            onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 50) step(d > 0 ? -1 : 1); }}>
             <button aria-label="Close" onClick={close} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><X size={20} /></button>
             <button aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><ChevronLeft /></button>
             <button aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><ChevronRight /></button>

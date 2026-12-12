@@ -8,7 +8,7 @@ export const photoCategories: PhotoCategory[] = ["event", "concert", "landscape"
 // Hapus entri ber-placeholder:true setelah foto asli ada.
 const ph = (id: string, category: PhotoCategory, n: number, width: number, height: number): Photo => ({
   id, category, src: `/images/photography/${category}/${category}-00${n}.svg`, width, height, placeholder: true,
-  alt: `Placeholder image for ${category} category`, title: `Placeholder ${category} ${n}`, caption: "PLACEHOLDER — bukan karya asli. Ganti dengan foto Anda.",
+  alt: `Placeholder image for ${category} category`, title: `Placeholder ${category} ${n}`, caption: "PLACEHOLDER — not an original work.",
 });
 export const photos: Photo[] = [
   ph("event-001", "event", 1, 1600, 1067), ph("event-002", "event", 2, 1067, 1600),

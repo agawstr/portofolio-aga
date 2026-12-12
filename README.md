@@ -3,7 +3,7 @@
 Portfolio website that brings together web development projects and photography. Built with a minimalist, editorial design and a light/dark theme.
 
 ## Tech Stack
-- Next.js 14 (App Router) + TypeScript
+- Next.js 15 (App Router) + TypeScript
 - Tailwind CSS
 - Framer Motion
 - Lucide React
@@ -16,7 +16,7 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run start    # serve the production build
 ```
-Requires Node.js 18.17 or newer. Fonts (Inter, Instrument Serif) are fetched from Google Fonts at build time, so an internet connection is needed.
+Requires Node.js 18.18 or newer. The Inter fallback font is fetched from Google Fonts at build time, so an internet connection is needed.
 
 ## Customizing Content
 - Personal info, email, Instagram, portrait: `src/data/profile.ts`

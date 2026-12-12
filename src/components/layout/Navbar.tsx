@@ -25,6 +25,12 @@ export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open]);
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
     <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/60 backdrop-blur-xl">
@@ -49,7 +55,7 @@ export default function Navbar() {
       {open && (
         <nav aria-label="Mobile" className="border-t border-line bg-bg px-6 py-4 md:hidden">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className={cn("block py-3 font-serif text-2xl", active(n.href) ? "text-accent" : "text-fg")}>{n.label}</Link>
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={active(n.href) ? "page" : undefined} className={cn("block py-3 font-serif text-2xl", active(n.href) ? "text-accent" : "text-fg")}>{n.label}</Link>
           ))}
         </nav>
       )}

@@ -18,7 +18,7 @@ export default function ProjectGrid() {
       </div>
       {list.length === 0 && <p className="text-muted">No projects in this category yet.</p>}
       <motion.div layout className="grid gap-x-10 gap-y-16 md:grid-cols-2">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence initial={false} mode="popLayout">
           {list.map((p) => (
             <motion.div key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><ProjectCard p={p} /></motion.div>
           ))}

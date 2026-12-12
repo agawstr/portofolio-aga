@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Primitives";
 import PhotoGallery from "@/components/photography/PhotoGallery";
 import { photos } from "@/data/photography";
-export const metadata: Metadata = { title: "Photography — Damar Tyaga Wistara" };
+export const metadata: Metadata = { title: "Photography — Damar Tyaga Wistara", description: "Collecting moments, stories, and little details that deserve to be remembered." };
 export default function Page() {
   return (
     <Container className="pt-16 md:pt-24">
