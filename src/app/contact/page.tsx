@@ -11,7 +11,10 @@ export default function Page() {
         <h1 className="font-serif text-5xl md:text-7xl">Let&apos;s Connect.</h1>
         <p className="mt-6 max-w-md text-muted">Whether it&apos;s about technology, creative projects, photography, or just exchanging ideas, feel free to reach out.</p>
         <ul className="mt-10 space-y-3">
-          {links.map(([l, h]) => <li key={l}><a href={h} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">{l} ↗</a></li>)}
+          {links.map(([l, h]) => {
+            const isMail = h.startsWith("mailto:");
+            return <li key={l}><a href={h} {...(isMail ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="transition-colors hover:text-accent">{l} ↗</a></li>;
+          })}
         </ul>
       </div>
       <ContactForm />
