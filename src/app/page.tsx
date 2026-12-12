@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, SectionHeading, Button } from "@/components/ui/Primitives";
 import Reveal from "@/components/ui/Reveal";
+import Curtain from "@/components/ui/Curtain";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { projects } from "@/data/projects";
 import { photos } from "@/data/photography";
@@ -17,7 +18,29 @@ export default function Home() {
         <Container className="grid items-end gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
             <p className="rise mb-6 text-xs tracking-[0.18em] text-muted">{profile.label}</p>
-            <h1 className="rise rise-2 font-serif text-5xl leading-[1.05] md:text-7xl lg:text-8xl">Building digital experiences.<br /><span className="text-muted">Capturing real moments.</span></h1>
+            <h1 className="font-serif text-5xl leading-[1.08] md:text-7xl lg:text-8xl">
+              {["Building", "digital", "experiences."].map((w, i) => (
+                <span key={w} className="mr-[0.26em] inline-block overflow-hidden align-bottom">
+                  <span className="word-rise" style={{ animationDelay: `${i * 55}ms` }}>{w}</span>
+                </span>
+              ))}
+              <br />
+              <span className="text-muted">
+                <span className="mr-[0.26em] inline-block overflow-hidden align-bottom">
+                  <span className="word-rise" style={{ animationDelay: "180ms" }}>Capturing</span>
+                </span>
+                <span className="relative inline-block">
+                  {["real", "moments."].map((w, i) => (
+                    <span key={w} className={i === 0 ? "mr-[0.26em] inline-block overflow-hidden align-bottom" : "inline-block overflow-hidden align-bottom"}>
+                      <span className="word-rise" style={{ animationDelay: `${235 + i * 55}ms` }}>{w}</span>
+                    </span>
+                  ))}
+                  <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-accent">
+                    <path d="M 2 8 Q 150 1 298 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="draw-line" />
+                  </svg>
+                </span>
+              </span>
+            </h1>
             <p className="rise rise-3 mt-8 max-w-xl leading-relaxed text-muted">{profile.intro}</p>
             <div className="rise rise-4 mt-10 flex flex-wrap gap-3">
               <Button href="/photography">View Photography</Button><Button href="/projects" variant="ghost">Explore My Projects</Button>
@@ -35,11 +58,12 @@ export default function Home() {
         <SectionHeading eyebrow="Photography" title="Through the lens" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {pick.map((p, i) => (
-            <Link key={p.id} href="/photography" aria-label={`Open photography gallery — ${p.title}`}
-              className={`group relative block overflow-hidden rounded-sm bg-bg2 ${i === 0 ? "col-span-2 row-span-2 aspect-[4/3]" + (pick.length > 1 ? " md:aspect-auto" : "") : "aspect-[4/3]"}`}>
-              <Image src={p.src} alt={p.alt} fill unoptimized={p.src.endsWith(".svg")} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-            </Link>
+            <Curtain key={p.id} delay={i * 0.06} className={i === 0 ? "col-span-2 row-span-2 aspect-[4/3]" + (pick.length > 1 ? " md:aspect-auto" : "") : "aspect-[4/3]"}>
+              <Link href="/photography" aria-label={`Open photography gallery — ${p.title}`} className="group relative block h-full w-full overflow-hidden rounded-sm bg-bg2">
+                <Image src={p.src} alt={p.alt} fill unoptimized={p.src.endsWith(".svg")} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              </Link>
+            </Curtain>
           ))}
         </div>
         <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>

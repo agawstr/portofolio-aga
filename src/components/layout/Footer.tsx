@@ -1,5 +1,6 @@
 import { profile } from "@/data/profile";
 import { Container } from "@/components/ui/Primitives";
+import LocalClock from "@/components/ui/LocalClock";
 import { ArrowUp } from "lucide-react";
 export default function Footer() {
   const links = [["GitHub", profile.github], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram], ["Email", profile.email ? `mailto:${profile.email}` : ""]].filter(([, h]) => h);
@@ -9,7 +10,7 @@ export default function Footer() {
         <div>
           <p className="text-sm font-medium tracking-[0.2em]">{profile.short}</p>
           <p className="mt-2 font-serif text-xl text-muted">{profile.tagline}</p>
-          <p className="mt-6 text-xs text-muted">© {new Date().getFullYear()} {profile.name}</p>
+          <p className="mt-6 text-xs text-muted">© {new Date().getFullYear()} {profile.name}<LocalClock /></p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           {links.map(([l, h]) => {
