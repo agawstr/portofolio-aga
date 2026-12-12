@@ -2,7 +2,7 @@ import { profile } from "@/data/profile";
 import { Container } from "@/components/ui/Primitives";
 import { ArrowUp } from "lucide-react";
 export default function Footer() {
-  const links = [["GitHub", profile.github], ["Instagram", profile.instagram], ["Email", profile.email ? `mailto:${profile.email}` : ""]].filter(([, h]) => h);
+  const links = [["GitHub", profile.github], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram], ["Email", profile.email ? `mailto:${profile.email}` : ""]].filter(([, h]) => h);
   return (
     <footer className="mt-32 border-t border-line py-12">
       <Container className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">

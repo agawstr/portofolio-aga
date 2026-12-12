@@ -11,6 +11,7 @@ export default function ProjectCard({ p }: { p: Project }) {
       <div className="flex flex-1 flex-col pt-5">
         <p className="text-xs uppercase tracking-[0.14em] text-muted">{p.category}</p>
         <h3 className="mt-2 font-serif text-3xl">{p.name}</h3>
+        {p.role && <p className="mt-1 text-xs text-muted">Role: {p.role}</p>}
         <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {p.tech.map((t) => <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">{t}</li>)}

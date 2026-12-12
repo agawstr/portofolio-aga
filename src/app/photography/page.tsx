@@ -8,7 +8,7 @@ export default function Page() {
     <Container className="pt-16 md:pt-24">
       <h1 className="font-serif text-6xl md:text-8xl">Through My Lens.</h1>
       <p className="mt-4 max-w-xl text-muted">Collecting moments, stories, and little details that deserve to be remembered.</p>
-      <p className="mb-12 mt-4 max-w-xl text-sm text-muted">Photography and visual documentation are how I slow down and notice — events, streets, and candid moments, edited with Adobe Lightroom and CapCut.</p>
+      <p className="mb-12 mt-4 max-w-xl text-sm text-muted">Photography and visual documentation are how I slow down and notice — events, concerts, landscapes, automotive, and candid moments, edited with Adobe Lightroom and CapCut.</p>
       <PhotoGallery photos={photos} />
     </Container>
   );

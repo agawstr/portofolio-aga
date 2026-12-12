@@ -4,7 +4,7 @@ import ContactForm from "@/components/ui/ContactForm";
 import { profile } from "@/data/profile";
 export const metadata: Metadata = { title: "Contact — Damar Tyaga Wistara" };
 export default function Page() {
-  const links = [["GitHub", profile.github], ["Email", profile.email ? `mailto:${profile.email}` : ""], ["Instagram", profile.instagram]];
+  const links = [["GitHub", profile.github], ["Email", profile.email ? `mailto:${profile.email}` : ""], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram]];
   return (
     <Container className="grid gap-16 pt-16 md:grid-cols-2 md:pt-24">
       <div>
