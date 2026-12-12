@@ -11,21 +11,22 @@ const ph = (id: string, category: PhotoCategory, n: number, width: number, heigh
   alt: `Placeholder image for ${category} category`, title: `Placeholder ${category} ${n}`, caption: "PLACEHOLDER — not an original work.",
 });
 
-const foto = (category: PhotoCategory, file: string, width: number, height: number, featured = false): Photo => ({
+// label (opsional) = nama acara/pameran; dipakai untuk judul dan alt agar spesifik.
+const foto = (category: PhotoCategory, file: string, width: number, height: number, featured = false, label?: string): Photo => ({
   id: `${category}-${file}`,
   category,
   src: `/images/photography/${category}/${file}`,
   width,
   height,
   featured,
-  title: `${category} photography`,
-  alt: `${category} photo by Damar Tyaga Wistara`,
+  title: label ?? `${category} photography`,
+  alt: label ? `${category} photo at ${label} by Damar Tyaga Wistara` : `${category} photo by Damar Tyaga Wistara`,
 });
 
 export const photos: Photo[] = [
-  foto("automotive", "IMG_1379.jpg", 1600, 2400, true),
-  foto("automotive", "IMG_1311-2.jpg", 1600, 2400, true),
-  foto("automotive", "IMG_1363.jpg", 1600, 2400, true),
-  foto("automotive", "IMG_1369.jpg", 1600, 2400, true),
-  foto("automotive", "IMG_1401.jpg", 1600, 2400, true),
+  foto("automotive", "IMG_1379.jpg", 1600, 2400, true, "GIIAS 2025"),
+  foto("automotive", "IMG_1311-2.jpg", 1600, 2400, true, "GIIAS 2025"),
+  foto("automotive", "IMG_1363.jpg", 1600, 2400, true, "GIIAS 2025"),
+  foto("automotive", "IMG_1369.jpg", 1600, 2400, true, "GIIAS 2025"),
+  foto("automotive", "IMG_1401.jpg", 1600, 2400, true, "GIIAS 2025"),
 ];
