@@ -47,7 +47,7 @@ export default function Home() {
       <section className="py-20"><Container>
         <SectionHeading eyebrow="Selected work" title="Featured Works" />
         <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
-          {featured.map((p, i) => <Reveal key={p.id} delay={(i % 2) * 0.08} className={i === 0 ? "md:col-span-2" : ""}><ProjectCard p={p} large={i === 0} /></Reveal>)}
+          {featured.map((p, i) => <Reveal key={p.id} delay={(i % 2) * 0.08} className="h-full"><ProjectCard p={p} /></Reveal>)}
         </div>
         <Link href="/projects" className="group mt-12 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">All projects <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>

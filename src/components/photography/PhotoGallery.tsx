@@ -43,14 +43,17 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   }, [isOpen]);
   const cur = idx !== null ? list[idx] : null;
   const touchX = useRef(0);
+  const cats = catsFor(photos);
   return (
     <>
-      <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap gap-2">
-        {catsFor(photos).map((c) => (
-          <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-            className={cn("rounded-full border px-4 py-1.5 text-sm capitalize transition-all duration-200 hover:-translate-y-0.5 active:scale-95", cat === c ? "border-fg bg-fg text-bg" : "glass text-muted hover:border-accent")}>{c}</button>
-        ))}
-      </div>
+      {cats.length > 2 && (
+        <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap gap-2">
+          {cats.map((c) => (
+            <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
+              className={cn("rounded-full border px-4 py-1.5 text-sm capitalize transition-all duration-200 hover:-translate-y-0.5 active:scale-95", cat === c ? "border-fg bg-fg text-bg" : "glass text-muted hover:border-accent")}>{c}</button>
+          ))}
+        </div>
+      )}
       {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : (
         <motion.div layout className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
           <AnimatePresence initial={false} mode="popLayout">

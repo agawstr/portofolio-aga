@@ -20,7 +20,7 @@ export default function ProjectGrid() {
       <motion.div layout className="grid gap-x-10 gap-y-16 md:grid-cols-2">
         <AnimatePresence initial={false} mode="popLayout">
           {list.map((p) => (
-            <motion.div key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><ProjectCard p={p} /></motion.div>
+            <motion.div key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="h-full"><ProjectCard p={p} /></motion.div>
           ))}
         </AnimatePresence>
       </motion.div>

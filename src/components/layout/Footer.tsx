@@ -11,12 +11,12 @@ export default function Footer() {
           <p className="mt-2 font-serif text-xl text-muted">{profile.tagline}</p>
           <p className="mt-6 text-xs text-muted">© {new Date().getFullYear()} {profile.name}</p>
         </div>
-        <div className="flex items-center gap-6 text-sm">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           {links.map(([l, h]) => {
             const isMail = h.startsWith("mailto:");
             return <a key={l} href={h} {...(isMail ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="text-muted transition-colors hover:text-accent">{l}</a>;
           })}
-          <a href="#top" className="group inline-flex items-center gap-1 text-muted transition-colors hover:text-accent">Back to top <ArrowUp size={14} className="transition-transform duration-300 group-hover:-translate-y-1" /></a>
+          <a href="#top" className="group inline-flex items-center gap-1 whitespace-nowrap text-muted transition-colors hover:text-accent">Back to top <ArrowUp size={14} className="transition-transform duration-300 group-hover:-translate-y-1" /></a>
         </div>
       </Container>
     </footer>
