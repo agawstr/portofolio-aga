@@ -15,7 +15,7 @@ function ThemeToggle() {
   const dark = mounted && resolvedTheme === "dark";
   return (
     <button aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={() => setTheme(dark ? "light" : "dark")}
-      className="grid h-9 w-9 place-items-center rounded-full border border-line hover:border-accent">
+      className="grid h-9 w-9 place-items-center rounded-full glass hover:border-accent">
       {mounted ? (dark ? <Sun size={16} /> : <Moon size={16} />) : <span className="h-4 w-4" />}
     </button>
   );
@@ -27,7 +27,7 @@ export default function Navbar() {
   useEffect(() => setOpen(false), [path]);
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/60 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
         <Link href="/" className="text-sm font-medium tracking-[0.2em]">{profile.short}</Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
@@ -43,7 +43,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
           <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
-            className="grid h-9 w-9 place-items-center rounded-full border border-line">{open ? <X size={16} /> : <Menu size={16} />}</button>
+            className="grid h-9 w-9 place-items-center rounded-full glass">{open ? <X size={16} /> : <Menu size={16} />}</button>
         </div>
       </div>
       {open && (

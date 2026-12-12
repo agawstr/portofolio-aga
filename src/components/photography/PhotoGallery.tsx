@@ -29,7 +29,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap gap-2">
         {cats.map((c) => (
           <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-            className={cn("rounded-full border px-4 py-1.5 text-sm capitalize transition-colors", cat === c ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-accent")}>{c}</button>
+            className={cn("rounded-full border px-4 py-1.5 text-sm capitalize transition-colors", cat === c ? "border-fg bg-fg text-bg" : "glass text-muted hover:border-accent")}>{c}</button>
         ))}
       </div>
       {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : (
@@ -51,9 +51,9 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
           <motion.div role="dialog" aria-modal="true" aria-label={cur.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white" onClick={close}
             onTouchStart={(e) => { touchX = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 50) step(d > 0 ? -1 : 1); }}>
-            <button aria-label="Close" onClick={close} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/20"><X size={20} /></button>
-            <button aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/20"><ChevronLeft /></button>
-            <button aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/20"><ChevronRight /></button>
+            <button aria-label="Close" onClick={close} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><X size={20} /></button>
+            <button aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><ChevronLeft /></button>
+            <button aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><ChevronRight /></button>
             <div className="relative flex-1 p-6 md:p-12" onClick={(e) => e.stopPropagation()}>
               <Image key={cur.id} src={cur.src} alt={cur.alt} fill unoptimized={isSvg(cur)} sizes="100vw" priority className="object-contain p-6 md:p-14" />
             </div>

@@ -3,7 +3,7 @@ import { ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/types";
 export default function ProjectCard({ p }: { p: Project }) {
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group -m-3 flex h-full flex-col rounded-lg border border-transparent p-3 transition-colors duration-300 hover:border-line/70 hover:bg-bg2/50 hover:backdrop-blur-md">
       <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-bg2">
         <Image src={p.image} alt={`${p.name} preview`} fill unoptimized={p.image.endsWith(".svg")} sizes="(min-width:768px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
