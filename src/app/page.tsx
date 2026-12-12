@@ -25,7 +25,7 @@ export default function Home() {
           </div>
           <div className="rise rise-2 md:col-span-4">
             <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-bg2">
-              {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
+              {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:768px) 33vw, 100vw" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
                 : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
             </div>
           </div>
