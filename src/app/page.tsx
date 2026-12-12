@@ -36,7 +36,7 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {pick.map((p, i) => (
             <Link key={p.id} href="/photography" aria-label={`Open photography gallery — ${p.title}`}
-              className={`group relative block overflow-hidden rounded-sm bg-bg2 ${i === 0 ? "col-span-2 row-span-2 aspect-[4/3] md:aspect-auto" : "aspect-[4/3]"}`}>
+              className={`group relative block overflow-hidden rounded-sm bg-bg2 ${i === 0 ? "col-span-2 row-span-2 aspect-[4/3]" + (pick.length > 1 ? " md:aspect-auto" : "") : "aspect-[4/3]"}`}>
               <Image src={p.src} alt={p.alt} fill unoptimized={p.src.endsWith(".svg")} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
             </Link>
