@@ -16,8 +16,8 @@ export default function Home() {
     <>
       <section className="relative overflow-hidden pb-24 pt-16 md:pt-28">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px] dark:bg-accent/20" />
-        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-24 -z-10 h-[280px] w-[360px] rounded-full bg-sky-500/10 blur-[110px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[440px] w-[760px] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at center, rgb(var(--accent) / 0.18) 0%, transparent 68%)" }} />
+        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-20 -z-10 h-[320px] w-[420px]" style={{ background: "radial-gradient(ellipse at center, rgb(14 165 233 / 0.11) 0%, transparent 70%)" }} />
         <Container className="grid items-end gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
             <div className="rise mb-6 inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-bg/60 px-3.5 py-1.5 backdrop-blur-md">
