@@ -72,7 +72,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       <AnimatePresence>
         {cur && (
           <motion.div ref={dialog} role="dialog" aria-modal="true" aria-label={cur.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white" onClick={close}
+            className="fixed inset-0 z-50 flex flex-col bg-black text-white" onClick={close}
             onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 50) step(d > 0 ? -1 : 1); }}>
             <button aria-label="Close" onClick={close} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><X size={20} /></button>
             <button aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><ChevronLeft /></button>

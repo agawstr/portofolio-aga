@@ -14,33 +14,33 @@ export default function Home() {
   const pick = (pool.length ? pool : photos).slice(0, 5);
   return (
     <>
-      <section className="relative overflow-hidden pb-24 pt-16 md:pt-28">
+      <section className="relative overflow-hidden pb-16 pt-12 md:pb-24 md:pt-20 lg:pt-28">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[440px] w-[760px] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at center, rgb(var(--accent) / 0.18) 0%, transparent 68%)" }} />
         <div aria-hidden="true" className="pointer-events-none absolute right-0 top-20 -z-10 h-[320px] w-[420px]" style={{ background: "radial-gradient(ellipse at center, rgb(14 165 233 / 0.11) 0%, transparent 70%)" }} />
-        <Container className="grid items-end gap-12 md:grid-cols-12">
-          <div className="md:col-span-8">
-            <div className="rise mb-6 inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-bg/60 px-3.5 py-1.5 backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
+        <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-8">
+            <div className="rise mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line/80 bg-bg/60 px-3.5 py-1.5 backdrop-blur-md">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-65" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              <p className="text-[11px] font-medium tracking-[0.16em] text-muted">{profile.label}</p>
+              <p className="text-[10px] font-medium leading-snug tracking-[0.14em] text-muted sm:text-[11px] sm:tracking-[0.16em]">{profile.label}</p>
             </div>
-            <h1 className="font-serif text-5xl leading-[1.08] md:text-7xl lg:text-8xl">
+            <h1 className="font-serif text-4xl leading-[1.1] sm:text-6xl lg:text-7xl xl:text-8xl">
               {["Building", "digital", "experiences."].map((w, i) => (
-                <span key={w} className="mr-[0.26em] inline-block overflow-hidden align-bottom">
+                <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                   <span className="word-rise" style={{ animationDelay: `${i * 55}ms` }}>{w}</span>
                 </span>
               ))}
               <br />
               <span className="text-muted">
-                <span className="mr-[0.26em] inline-block overflow-hidden align-bottom">
+                <span className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                   <span className="word-rise" style={{ animationDelay: "180ms" }}>Capturing</span>
                 </span>
                 <span className="relative inline-block">
                   {["real", "moments."].map((w, i) => (
-                    <span key={w} className={i === 0 ? "mr-[0.26em] inline-block overflow-hidden align-bottom" : "inline-block overflow-hidden align-bottom"}>
+                    <span key={w} className={i === 0 ? "mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom" : "-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"}>
                       <span className="word-rise text-gradient italic" style={{ animationDelay: `${235 + i * 55}ms` }}>{w}</span>
                     </span>
                   ))}
@@ -50,20 +50,20 @@ export default function Home() {
                 </span>
               </span>
             </h1>
-            <p className="rise rise-3 mt-8 max-w-xl leading-relaxed text-muted">{profile.intro}</p>
-            <div className="rise rise-4 mt-10 flex flex-wrap gap-3">
+            <p className="rise rise-3 mt-6 max-w-xl leading-relaxed text-muted md:mt-8">{profile.intro}</p>
+            <div className="rise rise-4 mt-8 flex flex-wrap gap-3 md:mt-10">
               <Button href="/photography">View Photography</Button><Button href="/projects" variant="ghost">Explore My Projects</Button>
             </div>
           </div>
-          <div className="rise rise-2 md:col-span-4">
+          <div className="rise rise-2 mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
             <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-bg2">
-              {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:768px) 33vw, 100vw" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
+              {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:1024px) 33vw, 384px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
                 : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
             </div>
           </div>
         </Container>
       </section>
-      <section className="py-20"><Container>
+      <section className="py-14 md:py-20"><Container>
         <SectionHeading eyebrow="Photography" title="Through the lens" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {pick.map((p, i) => (
@@ -77,9 +77,9 @@ export default function Home() {
         </div>
         <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>
-      <section className="py-20"><Container>
+      <section className="py-14 md:py-20"><Container>
         <SectionHeading eyebrow="Selected work" title="Featured Works" />
-        <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-8">
           {featured.map((p, i) => <Reveal key={p.id} delay={(i % 2) * 0.08} className="h-full"><ProjectCard p={p} /></Reveal>)}
         </div>
         <Link href="/projects" className="group mt-12 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">All projects <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>

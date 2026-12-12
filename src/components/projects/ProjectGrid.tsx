@@ -17,7 +17,7 @@ export default function ProjectGrid() {
         ))}
       </div>
       {list.length === 0 && <p className="text-muted">No projects in this category yet.</p>}
-      <motion.div layout className="grid gap-x-10 gap-y-16 md:grid-cols-2">
+      <motion.div layout className="grid gap-6 md:grid-cols-2 md:gap-8">
         <AnimatePresence initial={false} mode="popLayout">
           {list.map((p, i) => {
             const full = list.length > 1 && list.length % 2 === 1 && i === list.length - 1;

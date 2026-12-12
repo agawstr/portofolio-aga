@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: Props) {
         <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" /> All projects
       </Link>
       <p className="mt-10 text-xs uppercase tracking-[0.14em] text-muted">{p.category}</p>
-      <h1 className="mt-3 font-serif text-5xl md:text-7xl">{p.name}</h1>
+      <h1 className="mt-3 break-words font-serif text-4xl sm:text-5xl md:text-7xl">{p.name}</h1>
       {p.role && <p className="mt-3 text-muted">Role: {p.role}</p>}
       <p className="mt-6 max-w-2xl leading-relaxed text-muted">{p.description}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: Props) {
       )}
       <Link href={`/projects/${next.id}`} className="group mt-20 block border-t border-line pt-8">
         <p className="text-xs uppercase tracking-[0.14em] text-muted">Next project</p>
-        <p className="mt-2 inline-flex items-center gap-3 font-serif text-3xl transition-colors group-hover:text-accent md:text-5xl">{next.name} <ArrowRight className="transition-transform duration-300 group-hover:translate-x-2" /></p>
+        <p className="mt-2 inline-flex flex-wrap items-center gap-3 break-words font-serif text-3xl transition-colors group-hover:text-accent md:text-5xl">{next.name} <ArrowRight className="shrink-0 transition-transform duration-300 group-hover:translate-x-2" /></p>
       </Link>
     </Container>
   );
