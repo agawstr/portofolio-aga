@@ -37,7 +37,7 @@ export default function Page() {
       <div className="grid gap-10 md:grid-cols-2">
         {Object.entries(tools).map(([k, v]) => (
           <section key={k}><h3 className="mb-3 text-xs uppercase tracking-widest text-muted">{k}</h3>
-            <ul className="flex flex-wrap gap-2">{v.map((x) => <li key={x} className="rounded-full border border-line px-3 py-1 text-sm">{x}</li>)}</ul></section>))}
+            <ul className="flex flex-wrap gap-2">{v.map((x) => <li key={x} className="rounded-full border border-line px-3 py-1 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent">{x}</li>)}</ul></section>))}
       </div>
       <H2>Languages</H2>
       <ul className="space-y-2 text-muted">{languages.map((l) => <li key={l}>{l}</li>)}</ul>

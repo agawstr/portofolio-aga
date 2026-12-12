@@ -21,7 +21,7 @@ Requires Node.js 18.17 or newer. Fonts (Inter, Instrument Serif) are fetched fro
 ## Customizing Content
 - Personal info, email, Instagram, portrait: `src/data/profile.ts`
 - Projects: `src/data/projects.ts` (images in `public/images/projects/`)
-- Photos: put files in `public/images/photography/<event|street|candid|portrait>/` and add one entry to `src/data/photography.ts`. Entries marked `placeholder: true` are dummy images; remove them once real photos are added.
+- Photos: put files in `public/images/photography/<event|concert|landscape|automotive|candid|street|portrait>/` and add one entry to `src/data/photography.ts`. Entries marked `placeholder: true` are dummy images; remove them once real photos are added.
 
 ## Folder Structure
 ```

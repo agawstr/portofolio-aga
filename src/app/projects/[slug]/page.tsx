@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { Container } from "@/components/ui/Primitives";
+import { projects } from "@/data/projects";
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.id }));
+}
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const p = projects.find((x) => x.id === params.slug);
+  return p ? { title: `${p.name} — Damar Tyaga Wistara`, description: p.description } : {};
+}
+export default function ProjectPage({ params }: { params: { slug: string } }) {
+  const i = projects.findIndex((x) => x.id === params.slug);
+  if (i < 0) notFound();
+  const p = projects[i];
+  const next = projects[(i + 1) % projects.length];
+  return (
+    <Container className="pt-12 md:pt-20">
+      <Link href="/projects" className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent">
+        <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" /> All projects
+      </Link>
+      <p className="mt-10 text-xs uppercase tracking-[0.14em] text-muted">{p.category}</p>
+      <h1 className="mt-3 font-serif text-5xl md:text-7xl">{p.name}</h1>
+      {p.role && <p className="mt-3 text-muted">Role: {p.role}</p>}
+      <p className="mt-6 max-w-2xl leading-relaxed text-muted">{p.description}</p>
+      <ul className="mt-6 flex flex-wrap gap-2">
+        {p.tech.map((t) => <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">{t}</li>)}
+      </ul>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm text-bg transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent">Live Demo <ArrowUpRight size={16} /></a>}
+        {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"><Github size={16} /> GitHub</a>}
+      </div>
+      <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-sm bg-bg2">
+        <Image src={p.image} alt={`${p.name} preview`} fill priority unoptimized={p.image.endsWith(".svg")} sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" />
+      </div>
+      {p.story && (
+        <div className="mt-16 space-y-10">
+          {p.story.map((s) => (
+            <section key={s.label} className="grid gap-3 border-t border-line pt-6 md:grid-cols-[200px_1fr]">
+              <h2 className="text-xs uppercase tracking-[0.14em] text-muted !font-normal">{s.label}</h2>
+              <p className="max-w-2xl leading-relaxed">{s.text}</p>
+            </section>
+          ))}
+        </div>
+      )}
+      <Link href={`/projects/${next.id}`} className="group mt-20 block border-t border-line pt-8">
+        <p className="text-xs uppercase tracking-[0.14em] text-muted">Next project</p>
+        <p className="mt-2 inline-flex items-center gap-3 font-serif text-3xl transition-colors group-hover:text-accent md:text-5xl">{next.name} <ArrowRight className="transition-transform duration-300 group-hover:translate-x-2" /></p>
+      </Link>
+    </Container>
+  );
+}

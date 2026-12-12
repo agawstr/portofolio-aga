@@ -7,7 +7,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const title = "Damar Tyaga Wistara — Developer & Photographer";
 const description = "Personal portfolio of Damar Tyaga Wistara, an Informatics Engineering student exploring web development, UI/UX, and photography.";
-export const metadata: Metadata = { title, description, openGraph: { title, description, type: "website" }, twitter: { card: "summary_large_image", title, description } };
+export const metadata: Metadata = { metadataBase: new URL("https://damar-tyaga.vercel.app"), title, description, openGraph: { title, description, type: "website" }, twitter: { card: "summary_large_image", title, description } };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={inter.variable}>

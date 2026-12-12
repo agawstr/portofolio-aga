@@ -13,7 +13,7 @@ export default function ProjectGrid() {
       <div role="group" aria-label="Filter projects" className="mb-12 flex flex-wrap gap-2">
         {filters.map((x) => (
           <button key={x} onClick={() => setF(x)} aria-pressed={f === x}
-            className={cn("rounded-full border px-4 py-1.5 text-sm transition-colors", f === x ? "border-fg bg-fg text-bg" : "glass text-muted hover:border-accent")}>{x}</button>
+            className={cn("rounded-full border px-4 py-1.5 text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95", f === x ? "border-fg bg-fg text-bg" : "glass text-muted hover:border-accent")}>{x}</button>
         ))}
       </div>
       {list.length === 0 && <p className="text-muted">No projects in this category yet.</p>}

@@ -1,13 +1,14 @@
 // Semua info personal diedit di sini. Kosongkan string untuk menyembunyikan link.
 export const profile = {
-  name: "Damar Tyaga Wistara", short: "DAMAR WISTARA", tagline: "Developer by curiosity, photographer by passion.",
+  name: "Damar Tyaga Wistara", short: "DAMAR TYAGA WISTARA", tagline: "Developer by curiosity, photographer by passion.",
   label: "INFORMATICS ENGINEERING STUDENT · CREATIVE ENTHUSIAST",
-  intro: "I'm Damar Tyaga Wistara, an Informatics Engineering student at Universitas Brawijaya interested in web development, UI/UX, and visual storytelling through photography.",
+  intro: "Informatics Engineering student at Universitas Brawijaya, exploring web development, UI/UX, and photography.",
   location: "Malang, East Java",
   email: "damartyaga@student.ub.ac.id",
   instagram: "", // TODO: isi URL, mis. "https://instagram.com/username"
   github: "https://github.com/agawstr",
   linkedin: "https://www.linkedin.com/in/damar-tyaga-wistara-765353256/",
+  cv: "", // TODO: taruh PDF di public/ lalu isi, mis. "/cv-damar-tyaga.pdf"
   portrait: "", // TODO: "/images/profile/damar.jpg"
 };
 export const tools = {

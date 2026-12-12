@@ -15,7 +15,7 @@ function ThemeToggle() {
   const dark = mounted && resolvedTheme === "dark";
   return (
     <button aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={() => setTheme(dark ? "light" : "dark")}
-      className="grid h-9 w-9 place-items-center rounded-full glass hover:border-accent">
+      className="grid h-9 w-9 place-items-center rounded-full glass transition-transform duration-300 hover:rotate-[20deg] hover:border-accent active:scale-90">
       {mounted ? (dark ? <Sun size={16} /> : <Moon size={16} />) : <span className="h-4 w-4" />}
     </button>
   );
@@ -29,13 +29,13 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/60 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
-        <Link href="/" className="text-sm font-medium tracking-[0.2em]">{profile.short}</Link>
+        <Link href="/" className="text-xs font-medium tracking-[0.14em] sm:text-sm sm:tracking-[0.2em]">{profile.short}</Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-              className={cn("relative py-1 text-sm transition-colors", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
+              className={cn("group relative py-1 text-sm transition-colors", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
               {n.label}
-              {active(n.href) && <span className="absolute -bottom-0.5 left-0 h-px w-full bg-accent" />}
+              <span className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300", active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
             </Link>
           ))}
           <ThemeToggle />
