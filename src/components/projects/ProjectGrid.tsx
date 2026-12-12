@@ -1,0 +1,29 @@
+"use client";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { projects } from "@/data/projects";
+import ProjectCard from "./ProjectCard";
+import { cn } from "@/lib/utils";
+const filters = ["All", "Web Development", "UI/UX", "Mobile Application", "AI & Innovation"] as const;
+export default function ProjectGrid() {
+  const [f, setF] = useState<string>("All");
+  const list = f === "All" ? projects : projects.filter((p) => p.filter === f);
+  return (
+    <>
+      <div role="group" aria-label="Filter projects" className="mb-12 flex flex-wrap gap-2">
+        {filters.map((x) => (
+          <button key={x} onClick={() => setF(x)} aria-pressed={f === x}
+            className={cn("rounded-full border px-4 py-1.5 text-sm transition-colors", f === x ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-accent")}>{x}</button>
+        ))}
+      </div>
+      {list.length === 0 && <p className="text-muted">No projects in this category yet.</p>}
+      <motion.div layout className="grid gap-x-10 gap-y-16 md:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {list.map((p) => (
+            <motion.div key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><ProjectCard p={p} /></motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </>
+  );
+}

@@ -1,0 +1,21 @@
+import { profile } from "@/data/profile";
+import { Container } from "@/components/ui/Primitives";
+import { ArrowUp } from "lucide-react";
+export default function Footer() {
+  const links = [["GitHub", profile.github], ["Instagram", profile.instagram], ["Email", profile.email ? `mailto:${profile.email}` : ""]].filter(([, h]) => h);
+  return (
+    <footer className="mt-32 border-t border-line py-12">
+      <Container className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-sm font-medium tracking-[0.2em]">{profile.short}</p>
+          <p className="mt-2 font-serif text-xl text-muted">{profile.tagline}</p>
+          <p className="mt-6 text-xs text-muted">© {new Date().getFullYear()} {profile.name}</p>
+        </div>
+        <div className="flex items-center gap-6 text-sm">
+          {links.map(([l, h]) => <a key={l} href={h} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-accent">{l}</a>)}
+          <a href="#top" className="inline-flex items-center gap-1 text-muted hover:text-accent">Back to top <ArrowUp size={14} /></a>
+        </div>
+      </Container>
+    </footer>
+  );
+}

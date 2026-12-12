@@ -1,0 +1,7 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:248 248 246;--bg2:239 239 235;--fg:32 32 30;--muted:119 119 114;--line:226 226 220;--accent:119 127 112}
+.dark{--bg:23 24 22;--bg2:34 36 32;--fg:240 240 235;--muted:161 163 154;--line:52 54 48;--accent:168 176 154}
+html{scroll-behavior:smooth}
+body{@apply bg-bg text-fg font-sans antialiased}
+:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

@@ -1,0 +1,58 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { nav } from "@/data/navigation";
+import { profile } from "@/data/profile";
+import { cn } from "@/lib/utils";
+
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const dark = mounted && resolvedTheme === "dark";
+  return (
+    <button aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={() => setTheme(dark ? "light" : "dark")}
+      className="grid h-9 w-9 place-items-center rounded-full border border-line hover:border-accent">
+      {mounted ? (dark ? <Sun size={16} /> : <Moon size={16} />) : <span className="h-4 w-4" />}
+    </button>
+  );
+}
+
+export default function Navbar() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
+  const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
+        <Link href="/" className="text-sm font-medium tracking-[0.2em]">{profile.short}</Link>
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
+              className={cn("relative py-1 text-sm transition-colors", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
+              {n.label}
+              {active(n.href) && <span className="absolute -bottom-0.5 left-0 h-px w-full bg-accent" />}
+            </Link>
+          ))}
+          <ThemeToggle />
+        </nav>
+        <div className="flex items-center gap-3 md:hidden">
+          <ThemeToggle />
+          <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
+            className="grid h-9 w-9 place-items-center rounded-full border border-line">{open ? <X size={16} /> : <Menu size={16} />}</button>
+        </div>
+      </div>
+      {open && (
+        <nav aria-label="Mobile" className="border-t border-line bg-bg px-6 py-4 md:hidden">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} className={cn("block py-3 font-serif text-2xl", active(n.href) ? "text-accent" : "text-fg")}>{n.label}</Link>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}

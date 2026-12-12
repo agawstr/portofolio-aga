@@ -1,0 +1,1 @@
+export const nav = [{ href: "/", label: "Home" }, { href: "/projects", label: "Projects" }, { href: "/photography", label: "Photography" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }];

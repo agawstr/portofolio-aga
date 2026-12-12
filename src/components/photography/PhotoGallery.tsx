@@ -1,0 +1,70 @@
+"use client";
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import type { Photo } from "@/types";
+import { cn } from "@/lib/utils";
+const cats = ["all", "event", "street", "candid", "portrait"] as const;
+const dims = (p: Photo) => ({ width: p.width ?? 1600, height: p.height ?? 1067 });
+const isSvg = (p: Photo) => p.src.endsWith(".svg");
+
+export default function PhotoGallery({ photos }: { photos: Photo[] }) {
+  const [cat, setCat] = useState<(typeof cats)[number]>("all");
+  const [idx, setIdx] = useState<number | null>(null);
+  const list = cat === "all" ? photos : photos.filter((p) => p.category === cat);
+  const close = useCallback(() => setIdx(null), []);
+  const step = useCallback((d: number) => setIdx((i) => (i === null ? i : (i + d + list.length) % list.length)), [list.length]);
+  useEffect(() => {
+    if (idx === null) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); };
+    window.addEventListener("keydown", k);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
+  }, [idx, close, step]);
+  const cur = idx !== null ? list[idx] : null;
+  let touchX = 0;
+  return (
+    <>
+      <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap gap-2">
+        {cats.map((c) => (
+          <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
+            className={cn("rounded-full border px-4 py-1.5 text-sm capitalize transition-colors", cat === c ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-accent")}>{c}</button>
+        ))}
+      </div>
+      {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : (
+        <motion.div layout className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+          <AnimatePresence mode="popLayout">
+            {list.map((p, i) => (
+              <motion.button layout key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIdx(i)}
+                aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left [break-inside:avoid]">
+                <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized={isSvg(p)} loading="lazy" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
+                {p.placeholder && <span className="absolute left-2 top-2 rounded bg-bg/80 px-2 py-0.5 text-[10px] tracking-widest text-muted">PLACEHOLDER</span>}
+              </motion.button>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      )}
+      <AnimatePresence>
+        {cur && (
+          <motion.div role="dialog" aria-modal="true" aria-label={cur.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white" onClick={close}
+            onTouchStart={(e) => { touchX = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 50) step(d > 0 ? -1 : 1); }}>
+            <button aria-label="Close" onClick={close} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/20"><X size={20} /></button>
+            <button aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/20"><ChevronLeft /></button>
+            <button aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/20"><ChevronRight /></button>
+            <div className="relative flex-1 p-6 md:p-12" onClick={(e) => e.stopPropagation()}>
+              <Image key={cur.id} src={cur.src} alt={cur.alt} fill unoptimized={isSvg(cur)} sizes="100vw" priority className="object-contain p-6 md:p-14" />
+            </div>
+            <div className="px-6 pb-6 text-center" onClick={(e) => e.stopPropagation()}>
+              <p className="font-serif text-xl">{cur.title}{cur.year ? ` · ${cur.year}` : ""}</p>
+              <p className="mt-1 text-xs uppercase tracking-widest text-white/60">{cur.category}</p>
+              {cur.caption && <p className="mt-2 text-sm text-white/70">{cur.caption}</p>}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
