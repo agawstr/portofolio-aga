@@ -2,6 +2,7 @@
 :root{--bg:248 248 246;--bg2:239 239 235;--fg:32 32 30;--muted:119 119 114;--line:226 226 220;--accent:91 95 200}
 .dark{--bg:20 21 28;--bg2:29 31 42;--fg:238 239 245;--muted:160 163 178;--line:46 48 64;--accent:158 162 242}
 html{scroll-behavior:smooth}
+h1,h2,h3{font-weight:600;letter-spacing:-0.03em}
 @layer components{.glass{@apply border border-line/70 bg-bg/55 backdrop-blur-xl shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]}}
 body{@apply bg-bg text-fg font-sans antialiased}
 :focus-visible{outline:2px solid rgb(var(--accent));outline-offset:3px}
