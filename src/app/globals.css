@@ -15,6 +15,9 @@ h1,h2,h3{font-weight:600;letter-spacing:-0.03em}
 .link-retract:hover::after,.link-retract:focus-visible::after{transform:scaleX(0)}
 .rise-2{animation-delay:.08s}.rise-3{animation-delay:.16s}.rise-4{animation-delay:.24s}
 @layer components{.glass{@apply border border-line/70 bg-bg/55 backdrop-blur-xl shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]}}
+.hero-grid{background-image:radial-gradient(rgb(var(--fg)/0.14) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 35%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 70% 65% at 50% 35%,#000 35%,transparent 100%)}
+.text-gradient{background:linear-gradient(120deg,rgb(var(--accent)) 0%,#6366f1 55%,#0ea5e9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .text-gradient{background:linear-gradient(120deg,rgb(var(--accent)) 0%,#a5b4fc 50%,#7dd3fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 body{@apply bg-bg text-fg font-sans antialiased}
 :focus-visible{outline:2px solid rgb(var(--accent));outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}

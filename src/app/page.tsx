@@ -14,10 +14,19 @@ export default function Home() {
   const pick = (pool.length ? pool : photos).slice(0, 5);
   return (
     <>
-      <section className="pb-24 pt-16 md:pt-28">
+      <section className="relative overflow-hidden pb-24 pt-16 md:pt-28">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px] dark:bg-accent/20" />
+        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-24 -z-10 h-[280px] w-[360px] rounded-full bg-sky-500/10 blur-[110px]" />
         <Container className="grid items-end gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
-            <p className="rise mb-6 text-xs tracking-[0.18em] text-muted">{profile.label}</p>
+            <div className="rise mb-6 inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-bg/60 px-3.5 py-1.5 backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-65" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              <p className="text-[11px] font-medium tracking-[0.16em] text-muted">{profile.label}</p>
+            </div>
             <h1 className="font-serif text-5xl leading-[1.08] md:text-7xl lg:text-8xl">
               {["Building", "digital", "experiences."].map((w, i) => (
                 <span key={w} className="mr-[0.26em] inline-block overflow-hidden align-bottom">
@@ -32,7 +41,7 @@ export default function Home() {
                 <span className="relative inline-block">
                   {["real", "moments."].map((w, i) => (
                     <span key={w} className={i === 0 ? "mr-[0.26em] inline-block overflow-hidden align-bottom" : "inline-block overflow-hidden align-bottom"}>
-                      <span className="word-rise" style={{ animationDelay: `${235 + i * 55}ms` }}>{w}</span>
+                      <span className="word-rise text-gradient italic" style={{ animationDelay: `${235 + i * 55}ms` }}>{w}</span>
                     </span>
                   ))}
                   <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-accent">
@@ -77,7 +86,7 @@ export default function Home() {
       </Container></section>
       <section className="py-12 md:py-16"><Container className="grid gap-10 md:grid-cols-2">
         {[["01 — Technology", "/projects", "Building web and mobile applications, and thinking about how design shapes the experience of using them."], ["02 — Photography", "/photography", "Capturing events, concerts, landscapes, and candid moments — then shaping them in Lightroom and CapCut."]].map(([t, href, d]) => (
-          <Reveal key={t}><Link href={href} className="group block h-full border-t border-line pt-6 transition-colors hover:border-accent"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
+          <Reveal key={t}><Link href={href} className="group -mx-4 block h-full rounded-lg border-t border-line px-4 pb-6 pt-6 transition-all duration-300 hover:border-accent/70 hover:bg-bg2/45 hover:shadow-[0_18px_40px_-28px_rgb(var(--accent)/0.35)]"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
       </Container></section>
       <section className="pt-12 md:pt-16"><Container className="text-center">
         <h2 className="font-serif text-4xl md:text-6xl">Have something in mind?</h2>
