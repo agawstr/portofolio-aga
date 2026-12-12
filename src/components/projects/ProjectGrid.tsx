@@ -19,9 +19,14 @@ export default function ProjectGrid() {
       {list.length === 0 && <p className="text-muted">No projects in this category yet.</p>}
       <motion.div layout className="grid gap-x-10 gap-y-16 md:grid-cols-2">
         <AnimatePresence initial={false} mode="popLayout">
-          {list.map((p) => (
-            <motion.div key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="h-full"><ProjectCard p={p} /></motion.div>
-          ))}
+          {list.map((p, i) => {
+            const full = list.length > 1 && list.length % 2 === 1 && i === list.length - 1;
+            return (
+              <motion.div key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={full ? "h-full md:col-span-2" : "h-full"}>
+                <ProjectCard p={p} large={full} />
+              </motion.div>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
     </>

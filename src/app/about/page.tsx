@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Primitives";
+import { Button, Container } from "@/components/ui/Primitives";
 import { education, experience, interests, languages, profile, tools } from "@/data/profile";
 export const metadata: Metadata = { title: "About — Damar Tyaga Wistara" };
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mb-8 mt-24 font-serif text-3xl">{children}</h2>;
@@ -11,6 +11,14 @@ export default function Page() {
       <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted">
         <p>I&apos;m an Informatics Engineering student who enjoys exploring technology, building applications, and understanding how design can give users a good experience.</p>
         <p>Outside of application development, I also enjoy photography and visual documentation as a way to capture moments and tell stories.</p>
+      </div>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Button href="/contact">Get in Touch</Button>
+        {profile.cv && (
+          <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center rounded-full px-6 py-3 text-sm transition-colors hover:border-accent">
+            Download CV ↗
+          </a>
+        )}
       </div>
       <H2>Two Sides of Me</H2>
       <div className="grid gap-10 md:grid-cols-2">

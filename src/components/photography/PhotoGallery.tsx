@@ -62,7 +62,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left [break-inside:avoid]">
                 <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized={isSvg(p)} loading="lazy" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                   className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
-                <span className="glass pointer-events-none absolute inset-x-3 bottom-3 translate-y-[140%] rounded-md px-3 py-2 text-xs opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"><span className="block font-medium">{p.title}</span><span className="block capitalize text-muted">{p.category}</span></span>
+                <span className="glass pointer-events-none absolute inset-x-3 bottom-3 translate-y-[140%] rounded-md px-3 py-2 text-xs opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"><span className="block font-medium">{p.title}</span><span className="block capitalize text-muted">{p.category}</span></span>
                 {p.placeholder && <span className="absolute left-2 top-2 rounded bg-bg/80 px-2 py-0.5 text-[10px] tracking-widest text-muted">PLACEHOLDER</span>}
               </motion.button>
             ))}
