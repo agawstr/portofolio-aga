@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/agawstr",
   linkedin: "https://www.linkedin.com/in/damar-tyaga-wistara-765353256/",
   cv: "/cv-damar-tyaga.pdf",
-  portrait: "/images/profile/damar.jpg",
+  portrait: "/images/profile/IMG_0293.jpg",
 };
 export const tools = {
   "Web & Frontend": ["HTML5", "CSS3", "JavaScript", "TypeScript", "Next.js", "React", "Tailwind CSS", "Radix UI", "Framer Motion", "PWA"],
