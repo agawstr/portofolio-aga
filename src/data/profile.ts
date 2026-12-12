@@ -7,7 +7,9 @@ export const profile = {
   instagram: "https://www.instagram.com/agawstr/",
   github: "https://github.com/agawstr",
   linkedin: "https://www.linkedin.com/in/damar-tyaga-wistara-765353256/",
-  cv: "/cv-damar-tyaga.pdf",
+  // CV belum siap: dikosongkan agar tombol "Download CV" tidak tampil (tidak 404).
+  // Setelah file ada di public/cv-damar-tyaga.pdf, isi lagi: cv: "/cv-damar-tyaga.pdf",
+  cv: "",
   portrait: "/images/profile/IMG_0293.jpg",
 };
 export const tools = {
