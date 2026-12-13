@@ -100,6 +100,8 @@ export const experience: ExperienceItem[] = [
     ],
     photos: [
       { src: "/images/experience/osis-smp/01.jpg", alt: "OSIS Dharmasatya Gardha Virendra — SMP Labschool Cibubur" },
+      { src: "/images/experience/osis-smp/02.jpg", alt: "OSIS Dharmasatya Gardha Virendra — Student council activities" },
+      { src: "/images/experience/osis-smp/03.jpg", alt: "OSIS Dharmasatya Gardha Virendra — School event documentation" },
     ],
   },
 ];
