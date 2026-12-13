@@ -8,6 +8,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { nav } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
+import CommandPalette from "@/components/ui/CommandPalette";
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -46,6 +47,7 @@ export default function Navbar() {
               <span className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300", active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
             </Link>
           ))}
+          <CommandPalette />
           <ThemeToggle />
         </nav>
         <div className="flex items-center gap-3 md:hidden">

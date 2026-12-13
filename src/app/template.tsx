@@ -1,4 +1,15 @@
-// Transisi halaman pakai CSS supaya konten hasil render server langsung terlihat tanpa menunggu JavaScript.
+"use client";
+import { motion, useReducedMotion } from "framer-motion";
+
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="page-in">{children}</div>;
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
 }

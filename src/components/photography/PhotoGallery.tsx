@@ -25,6 +25,17 @@ const distribute = (items: Photo[], cols: number) => {
 export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   const [cat, setCat] = useState<string>("all");
   const [idx, setIdx] = useState<number | null>(null);
+  const cats = catsFor(photos);
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("cat")?.toLowerCase();
+    if (p && cats.includes(p)) setCat(p);
+  }, []);
+  const selectCat = (c: string) => {
+    setCat(c);
+    const url = new URL(window.location.href);
+    if (c === "all") url.searchParams.delete("cat"); else url.searchParams.set("cat", c);
+    window.history.replaceState(null, "", url.toString());
+  };
   const list = cat === "all" ? photos : photos.filter((p) => p.category === cat);
   const close = useCallback(() => setIdx(null), []);
   const step = useCallback((d: number) => setIdx((i) => (i === null ? i : (i + d + list.length) % list.length)), [list.length]);
@@ -55,14 +66,16 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   }, [isOpen]);
   const cur = idx !== null ? list[idx] : null;
   const touchX = useRef(0);
-  const cats = catsFor(photos);
   return (
     <>
       {cats.length > 2 && (
         <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap gap-2">
           {cats.map((c) => (
-            <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-              className={cn("rounded-full border px-4 py-1.5 text-sm capitalize transition-all duration-200 hover:-translate-y-0.5 active:scale-95", cat === c ? "border-fg bg-fg text-bg" : "glass text-muted hover:border-accent")}>{c}</button>
+            <button key={c} onClick={() => selectCat(c)} aria-pressed={cat === c}
+              className={cn("relative rounded-full border px-4 py-1.5 text-sm capitalize transition-colors duration-200 active:scale-95", cat === c ? "border-fg text-bg" : "glass text-muted hover:border-accent hover:text-fg")}>
+              {cat === c && <motion.span layoutId="photo-cat-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 -z-10 rounded-full bg-fg" />}
+              {c}
+            </button>
           ))}
         </div>
       )}
