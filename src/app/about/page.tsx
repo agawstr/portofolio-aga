@@ -40,9 +40,9 @@ export default function Page() {
         )}
       </div>
       <H2 num="01">Two Sides of Me</H2>
-      <div className="grid gap-10 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {Object.entries(interests).map(([k, v], i) => (
-          <section key={k} className="rounded-lg border border-line/60 bg-bg2/20 p-6"><p className="text-xs tracking-widest text-accent">0{i + 1}</p><h3 className="mt-1 font-serif text-3xl">{k}</h3>
+          <section key={k} className="rounded-2xl border border-line/80 bg-bg2/75 p-7 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"><p className="text-xs tracking-widest text-accent">0{i + 1}</p><h3 className="mt-1 font-serif text-3xl">{k}</h3>
             <ul className="mt-4 space-y-2 text-muted">{v.map((x) => <li key={x}>{x}</li>)}</ul></section>))}
       </div>
       <H2 num="02">Education</H2>
@@ -59,7 +59,7 @@ export default function Page() {
       <H2 num="04">Tools & Technologies</H2>
       <div className="grid gap-6 md:grid-cols-2">
         {Object.entries(tools).map(([k, v]) => (
-          <section key={k} className="rounded-lg border border-line/60 bg-bg2/20 p-6"><h3 className="mb-4 text-xs uppercase tracking-widest text-muted">{k}</h3>
+          <section key={k} className="rounded-2xl border border-line/80 bg-bg2/75 p-7 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"><h3 className="mb-4 text-xs uppercase tracking-widest text-muted">{k}</h3>
             <ul className="flex flex-wrap gap-2">{v.map((x) => <li key={x} className="rounded-full border border-line px-3 py-1 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent">{x}</li>)}</ul></section>))}
       </div>
       <H2 num="05">Languages</H2>
