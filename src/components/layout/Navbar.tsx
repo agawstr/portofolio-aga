@@ -36,38 +36,29 @@ export default function Navbar() {
   }, [open]);
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
-        <Link href="/" className="text-xs font-medium tracking-[0.14em] sm:text-sm sm:tracking-[0.2em]">{profile.short}</Link>
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-              className={cn("group relative py-1 text-sm transition-all duration-200 hover:-translate-y-0.5", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
-              {n.label}
-              <span className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300", active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
-            </Link>
-          ))}
-          <CommandPalette />
-          <ThemeToggle />
-        </nav>
-        <div className="flex items-center gap-3 md:hidden">
-          <ThemeToggle />
-          <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
-            className="grid h-9 w-9 place-items-center rounded-full glass transition-transform duration-200 active:scale-90">{open ? <X size={16} /> : <Menu size={16} />}</button>
+    <>
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
+          <Link href="/" className="text-xs font-medium tracking-[0.14em] sm:text-sm sm:tracking-[0.2em]">{profile.short}</Link>
+          <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+            {nav.map((n) => (
+              <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
+                className={cn("group relative py-1 text-sm transition-all duration-200 hover:-translate-y-0.5", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
+                {n.label}
+                <span className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300", active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
+              </Link>
+            ))}
+            <CommandPalette />
+            <ThemeToggle />
+          </nav>
+          <div className="flex items-center gap-3 md:hidden">
+            <ThemeToggle />
+            <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
+              className="grid h-9 w-9 place-items-center rounded-full glass transition-transform duration-200 active:scale-90">{open ? <X size={16} /> : <Menu size={16} />}</button>
+          </div>
         </div>
-      </div>
-      <AnimatePresence initial={false}>
-        {open && (
-          <>
-            <motion.div
-              aria-hidden="true"
-              initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={reduce ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setOpen(false)}
-              className="fixed inset-0 top-16 z-30 bg-black/50 backdrop-blur-sm md:hidden"
-            />
+        <AnimatePresence initial={false}>
+          {open && (
             <motion.nav
               aria-label="Mobile"
               initial={reduce ? false : { opacity: 0, height: 0 }}
@@ -82,9 +73,22 @@ export default function Navbar() {
                 ))}
               </div>
             </motion.nav>
-          </>
+          )}
+        </AnimatePresence>
+      </header>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            aria-hidden="true"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduce ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 top-16 z-30 bg-black/55 backdrop-blur-sm md:hidden"
+          />
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
