@@ -28,10 +28,61 @@ export const education = [
   { school: "SMA Labschool Cibubur", detail: "Natural Sciences (MIPA)", period: "2021 – 2024", notes: ["TOEFL ITP 607 (LBI FIB UI, 2023)"] },
   { school: "SMP Labschool Cibubur", detail: "", period: "2018 – 2021", notes: [] },
 ];
-export const experience = [
-  { role: "Documentation Division (PDD) Member", org: "Mahasiswa Membangun Desa (MMD) FILKOM UB 2026", note: "Photo and video documentation of community service activities, curation, editing, and archiving of visual assets." },
-  { role: "Public Relations Staff", org: "INTRIVA 2025 Orientation Committee, FILKOM UB", note: "" },
-  { role: "Documentation Division", org: "CRAVIER 2023 Performing Arts, SMA Labschool Cibubur (Gambir Expo Kemayoran, Jakarta)", note: "" },
-  { role: "Documentation Department", org: "OSIS Dharmasatya Gardha Virendra, SMP Labschool Cibubur", note: "" },
+export type ExperienceItem = {
+  id: string;
+  period: string;
+  role: string;
+  org: string;
+  points: string[];
+  // Siap diisi 2-4 foto dokumentasi: taruh file di public/images/experience/<id>/
+  // lalu tambah { src: "/images/experience/<id>/01.jpg", alt: "Keterangan foto" }
+  photos: { src: string; alt: string }[];
+};
+
+export const experience: ExperienceItem[] = [
+  {
+    id: "mmd-2026",
+    period: "2026",
+    role: "Documentation Division (PDD) Member",
+    org: "Mahasiswa Membangun Desa (MMD) FILKOM UB 2026",
+    points: [
+      "Captured photo and video documentation throughout community service activities.",
+      "Curated, edited, and archived visual assets for publication and documentation.",
+    ],
+    photos: [],
+  },
+  {
+    id: "intriva-2025",
+    period: "2025",
+    role: "Public Relations Staff",
+    org: "INTRIVA 2025 Orientation Committee, FILKOM UB",
+    points: [
+      "Supported internal and external communication for the faculty orientation program.",
+      "Assisted in sharing event information and coordinating inquiries with participants.",
+    ],
+    photos: [],
+  },
+  {
+    id: "cravier-2023",
+    period: "2023",
+    role: "Documentation Division",
+    org: "CRAVIER 2023 Performing Arts, SMA Labschool Cibubur (Gambir Expo Kemayoran, Jakarta)",
+    points: [
+      "Documented stage performances and event moments at Gambir Expo Kemayoran.",
+      "Organized and prepared photo coverage for post-event documentation.",
+    ],
+    photos: [],
+  },
+  {
+    id: "osis-smp",
+    period: "2018 – 2021",
+    role: "Documentation Department",
+    org: "OSIS Dharmasatya Gardha Virendra, SMP Labschool Cibubur",
+    points: [
+      "Documented student council programs and school activities.",
+      "Managed and archived visual documentation for school events.",
+    ],
+    photos: [],
+  },
 ];
 export const languages = ["Bahasa Indonesia — Native", "English — Advanced (TOEFL ITP 607, 2023)"];

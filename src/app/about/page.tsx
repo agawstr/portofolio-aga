@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button, Container } from "@/components/ui/Primitives";
+import ExperienceList from "@/components/about/ExperienceList";
 import { education, experience, interests, languages, profile, tools } from "@/data/profile";
 export const metadata: Metadata = { title: "About — Damar Tyaga Wistara" };
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mb-8 mt-24 font-serif text-3xl">{children}</h2>;
@@ -36,11 +37,7 @@ export default function Page() {
           </li>))}
       </ol>
       <H2>Documentation & Organizations</H2>
-      <ol className="space-y-6">
-        {experience.map((e) => (
-          <li key={e.org} className="border-t border-line pt-6"><h3 className="text-lg">{e.role}</h3><p className="text-muted">{e.org}</p>
-            {e.note && <p className="mt-1 max-w-2xl text-sm text-muted">{e.note}</p>}</li>))}
-      </ol>
+      <ExperienceList items={experience} />
       <H2>Tools & Technologies</H2>
       <div className="grid gap-10 md:grid-cols-2">
         {Object.entries(tools).map(([k, v]) => (
