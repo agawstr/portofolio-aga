@@ -95,13 +95,27 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
         </div>
       </div>
       {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : view === "sheet" ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <motion.div
+          key={`sheet-${cat}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+        >
           {list.map((p, i) => {
             const d = dims(p);
             const isTall = d.height > d.width && p.category !== "landscape";
             return (
-              <button key={p.id} type="button" onClick={() => setIdx(i)} aria-label={`Open ${p.title}`}
-                className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/30 p-2 text-left transition-colors hover:border-accent/60">
+              <motion.button
+                key={p.id}
+                type="button"
+                initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.35, delay: Math.min(i * 0.025, 0.3), ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => setIdx(i)}
+                aria-label={`Open ${p.title}`}
+                className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/40 p-2 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+              >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-bg2">
                   <Image src={p.src} alt={p.alt} fill unoptimized loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
                     className={cn("object-cover transition-transform duration-500 group-hover:scale-105", isTall ? "object-[50%_20%]" : "object-center")} />
@@ -110,31 +124,48 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                   <span>#{String(i + 1).padStart(2, "0")}</span>
                   <span className="truncate">{p.category}</span>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
-        </div>
+        </motion.div>
       ) : (
-        <>
-          <motion.div layout className="columns-1 gap-4 sm:columns-2 lg:hidden [&>*]:mb-4">
-            <AnimatePresence initial={false} mode="popLayout">
-              {list.map((p, i) => (
-                <motion.button layout key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIdx(i)}
-                  aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left [break-inside:avoid]">
-                  <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized loading="lazy" sizes="(min-width:640px) 50vw, 100vw"
-                    className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
-                  <span className="glass pointer-events-none absolute inset-x-3 bottom-3 translate-y-[140%] rounded-md px-3 py-2 text-xs opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"><span className="block font-medium">{p.title}</span><span className="block capitalize text-muted">{p.category}</span></span>
-                  {p.placeholder && <span className="absolute left-2 top-2 rounded bg-bg/80 px-2 py-0.5 text-[10px] tracking-widest text-muted">PLACEHOLDER</span>}
-                </motion.button>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+        <motion.div
+          key={`masonry-${cat}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="columns-1 gap-4 sm:columns-2 lg:hidden [&>*]:mb-4">
+            {list.map((p, i) => (
+              <motion.button
+                key={p.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.38, delay: Math.min(i * 0.03, 0.3), ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => setIdx(i)}
+                aria-label={`Open ${p.title}`}
+                className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left [break-inside:avoid]"
+              >
+                <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized loading="lazy" sizes="(min-width:640px) 50vw, 100vw"
+                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
+                <span className="glass pointer-events-none absolute inset-x-3 bottom-3 translate-y-[140%] rounded-md px-3 py-2 text-xs opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"><span className="block font-medium">{p.title}</span><span className="block capitalize text-muted">{p.category}</span></span>
+                {p.placeholder && <span className="absolute left-2 top-2 rounded bg-bg/80 px-2 py-0.5 text-[10px] tracking-widest text-muted">PLACEHOLDER</span>}
+              </motion.button>
+            ))}
+          </div>
           <div className="hidden lg:grid lg:grid-cols-3 lg:items-start lg:gap-4">
             {distribute(list, 3).map((col, ci) => (
               <div key={ci} className="flex flex-col gap-4">
                 {col.map(({ photo: p, idx: i }) => (
-                  <motion.button layout key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={() => setIdx(i)}
-                    aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left">
+                  <motion.button
+                    key={p.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: Math.min(i * 0.028, 0.35), ease: [0.22, 1, 0.36, 1] }}
+                    onClick={() => setIdx(i)}
+                    aria-label={`Open ${p.title}`}
+                    className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left"
+                  >
                     <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized loading="lazy" sizes="33vw"
                       className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
                     <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -149,7 +180,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               </div>
             ))}
           </div>
-        </>
+        </motion.div>
       )}
       <AnimatePresence>
         {cur && (
