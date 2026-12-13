@@ -18,7 +18,7 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run start    # serve the production build
 ```
-Requires Node.js 18.18 or newer. The Inter fallback font is fetched from Google Fonts at build time, so an internet connection is needed.
+Requires Node.js 18.18 or newer. The `Newsreader` display serif and `Inter` fallback font are fetched from Google Fonts at build time, so an internet connection is needed.
 
 ## Customizing Content
 - Personal info, email, Instagram, portrait: `src/data/profile.ts`
@@ -28,8 +28,8 @@ Requires Node.js 18.18 or newer. The Inter fallback font is fetched from Google 
 ## Folder Structure
 ```
 src/app          pages (home, projects, photography, about, contact)
-src/components   layout, projects, photography, ui
+src/components   layout, projects, photography, about, ui
 src/data         editable content
 src/types        TypeScript types
-public/images    profile, projects, photography
+public/images    profile, projects, photography, experience
 ```
