@@ -33,8 +33,8 @@ export type ExperienceItem = {
   points: string[];
   link?: { label: string; href: string };
   // Siap diisi 2-4 foto dokumentasi: taruh file di public/images/experience/<id>/
-  // lalu tambah { src: "/images/experience/<id>/01.jpg", alt: "Keterangan foto" }
-  photos: { src: string; alt: string }[];
+  // lalu tambah { src: "/images/experience/<id>/01.jpg", alt: "Keterangan foto", pos?: "object-center" }
+  photos: { src: string; alt: string; pos?: string }[];
 };
 
 export const experience: ExperienceItem[] = [
@@ -68,7 +68,7 @@ export const experience: ExperienceItem[] = [
     ],
     photos: [
       { src: "/images/experience/intriva-2025/01.jpg", alt: "INTRIVA 2025 — Public Relations team, Department of Informatics Engineering, FILKOM UB" },
-      { src: "/images/experience/intriva-2025/02.jpg", alt: "INTRIVA 2025 — Department of Informatics Engineering orientation documentation" },
+      { src: "/images/experience/intriva-2025/02.jpg", alt: "INTRIVA 2025 — Department of Informatics Engineering orientation documentation", pos: "object-[50%_75%]" },
       { src: "/images/experience/intriva-2025/03.jpg", alt: "INTRIVA 2025 — Orientation committee activities, FILKOM UB" },
       { src: "/images/experience/intriva-2025/04.jpg", alt: "INTRIVA 2025 — Department of Informatics Engineering orientation moment" },
     ],
@@ -84,9 +84,9 @@ export const experience: ExperienceItem[] = [
     ],
     photos: [
       { src: "/images/experience/cravier-2023/01.jpg", alt: "CRAVIER 2023 Performing Arts — Documentation Division team" },
-      { src: "/images/experience/cravier-2023/02.jpg", alt: "CRAVIER 2023 Performing Arts — Stage and event documentation at Gambir Expo Kemayoran" },
-      { src: "/images/experience/cravier-2023/03.jpg", alt: "CRAVIER 2023 Performing Arts — Documentation coverage at Gambir Expo Kemayoran" },
-      { src: "/images/experience/cravier-2023/04.jpg", alt: "CRAVIER 2023 Performing Arts — Festival highlights, SMA Labschool Cibubur" },
+      { src: "/images/experience/cravier-2023/02.jpg", alt: "CRAVIER 2023 Performing Arts — Stage and event documentation at Gambir Expo Kemayoran", pos: "object-[50%_65%]" },
+      { src: "/images/experience/cravier-2023/03.jpg", alt: "CRAVIER 2023 Performing Arts — Documentation coverage at Gambir Expo Kemayoran", pos: "object-[50%_82%]" },
+      { src: "/images/experience/cravier-2023/04.jpg", alt: "CRAVIER 2023 Performing Arts — Festival highlights, SMA Labschool Cibubur", pos: "object-[50%_65%]" },
     ],
   },
   {

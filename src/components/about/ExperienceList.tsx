@@ -57,7 +57,7 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
                         unoptimized
                         loading="lazy"
                         sizes={e.photos.length === 1 ? "(min-width:640px) 384px, 90vw" : "(min-width:640px) 240px, 45vw"}
-                        className="object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-105"
+                        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${p.pos ?? "object-[50%_25%]"}`}
                       />
                     </button>
                   ))}
