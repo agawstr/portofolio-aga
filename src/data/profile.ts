@@ -86,7 +86,7 @@ export const experience: ExperienceItem[] = [
       { src: "/images/experience/cravier-2023/01.jpg", alt: "CRAVIER 2023 Performing Arts — Documentation Division team" },
       { src: "/images/experience/cravier-2023/02.jpg", alt: "CRAVIER 2023 Performing Arts — Tulus live performance at Gambir Expo Kemayoran", pos: "object-[50%_62%]" },
       { src: "/images/experience/cravier-2023/03.jpg", alt: "CRAVIER 2023 Performing Arts — Yura Yunita live performance at Gambir Expo Kemayoran", pos: "object-[50%_65%]" },
-      { src: "/images/experience/cravier-2023/04.jpg", alt: "CRAVIER 2023 Performing Arts — Main stage at sunset, Gambir Expo Kemayoran", pos: "object-[50%_72%]" },
+      { src: "/images/experience/cravier-2023/04.jpg", alt: "CRAVIER 2023 Performing Arts — Stage preparation (D-1) at Gambir Expo Kemayoran", pos: "object-[50%_72%]" },
     ],
   },
   {
