@@ -41,26 +41,26 @@ export const experience: ExperienceItem[] = [
     id: "mmd-2026",
     period: "2026",
     role: "Documentation Division (PDD) Member",
-    org: "Mahasiswa Membangun Desa (MMD) FILKOM UB 2026",
+    org: "Mahasiswa Membangun Desa (MMD) FILKOM UB 2026 · Desa Genengan, Doko, Blitar Regency",
     points: [
-      "Captured photo and video documentation throughout community service activities.",
+      "Captured photo and video documentation throughout community service and digital literacy programs in Desa Genengan, Blitar.",
       "Curated, edited, and archived visual assets for publication and documentation.",
     ],
     photos: [
-      { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 — Documentation Division (PDD) team" },
+      { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 — Documentation Division (PDD) team in Desa Genengan, Blitar" },
     ],
   },
   {
     id: "intriva-2025",
     period: "2025",
     role: "Public Relations Staff",
-    org: "INTRIVA 2025 Orientation Committee, FILKOM UB",
+    org: "INTRIVA 2025 — Department of Informatics Engineering Orientation, FILKOM UB",
     points: [
-      "Supported internal and external communication for the faculty orientation program.",
+      "Supported internal and external communication for the Department of Informatics Engineering orientation program.",
       "Assisted in sharing event information and coordinating inquiries with participants.",
     ],
     photos: [
-      { src: "/images/experience/intriva-2025/01.jpg", alt: "INTRIVA 2025 Orientation Committee — Public Relations team" },
+      { src: "/images/experience/intriva-2025/01.jpg", alt: "INTRIVA 2025 — Public Relations team, Department of Informatics Engineering, FILKOM UB" },
     ],
   },
   {
