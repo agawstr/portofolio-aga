@@ -68,6 +68,9 @@ export const experience: ExperienceItem[] = [
     ],
     photos: [
       { src: "/images/experience/intriva-2025/01.jpg", alt: "INTRIVA 2025 — Public Relations team, Department of Informatics Engineering, FILKOM UB" },
+      { src: "/images/experience/intriva-2025/02.jpg", alt: "INTRIVA 2025 — Department of Informatics Engineering orientation documentation" },
+      { src: "/images/experience/intriva-2025/03.jpg", alt: "INTRIVA 2025 — Orientation committee activities, FILKOM UB" },
+      { src: "/images/experience/intriva-2025/04.jpg", alt: "INTRIVA 2025 — Department of Informatics Engineering orientation moment" },
     ],
   },
   {
