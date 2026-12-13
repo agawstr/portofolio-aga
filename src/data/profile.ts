@@ -31,6 +31,7 @@ export type ExperienceItem = {
   role: string;
   org: string;
   points: string[];
+  link?: { label: string; href: string };
   // Siap diisi 2-4 foto dokumentasi: taruh file di public/images/experience/<id>/
   // lalu tambah { src: "/images/experience/<id>/01.jpg", alt: "Keterangan foto" }
   photos: { src: string; alt: string }[];
@@ -41,13 +42,17 @@ export const experience: ExperienceItem[] = [
     id: "mmd-2026",
     period: "2026",
     role: "Documentation Division (PDD) Member",
-    org: "Mahasiswa Membangun Desa (MMD) FILKOM UB 2026 · Desa Genengan, Doko, Blitar Regency",
+    org: "Mahasiswa Membangun Desa (MMD) FILKOM UB 2026 — Group 29 · Desa Genengan, Doko, Blitar Regency",
     points: [
-      "Captured photo and video documentation throughout community service and digital literacy programs in Desa Genengan, Blitar.",
-      "Curated, edited, and archived visual assets for publication and documentation.",
+      "Captured photo and video documentation for Group 29 community service programs, including AI & digital literacy education and the AKSARA village document automation initiative.",
+      "Curated, edited, and archived visual assets for faculty publication and reporting.",
     ],
+    link: {
+      label: "FILKOM UB News Coverage",
+      href: "https://filkom.ub.ac.id/2026/08/05/monev-mmd-kelompok-29-filkom-ub-di-desa-genengan-kawal-edukasi-literasi-digital-ai-dan-aplikasi-aksara/",
+    },
     photos: [
-      { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 — Documentation Division (PDD) team in Desa Genengan, Blitar" },
+      { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Documentation Division (PDD) team in Desa Genengan, Blitar" },
     ],
   },
   {

@@ -30,6 +30,16 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
                   {e.points.map((pt) => <li key={pt}>{pt}</li>)}
                 </ul>
               )}
+              {e.link && (
+                <a
+                  href={e.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent transition-opacity hover:opacity-80"
+                >
+                  {e.link.label} ↗
+                </a>
+              )}
               {e.photos.length > 0 && (
                 <div className={e.photos.length === 1 ? "mt-4 max-w-sm" : "mt-4 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4"}>
                   {e.photos.slice(0, 4).map((p) => (
