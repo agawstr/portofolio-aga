@@ -26,13 +26,13 @@ export default async function ProjectPage({ params }: Props) {
       <Link href="/projects" className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent">
         <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" /> All projects
       </Link>
-      <p className="mt-10 text-xs uppercase tracking-[0.14em] text-muted">{p.category}</p>
-      <h1 className="mt-3 break-words font-serif text-4xl sm:text-5xl md:text-7xl">{p.name}</h1>
-      {p.role && <p className="mt-3 text-muted">Role: {p.role}</p>}
-      <p className="mt-6 max-w-2xl leading-relaxed text-muted">{p.description}</p>
-      <ul className="mt-6 flex flex-wrap gap-2">
-        {p.tech.map((t) => <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">{t}</li>)}
-      </ul>
+      <h1 className="mt-8 break-words font-serif text-4xl sm:text-5xl md:text-7xl">{p.name}</h1>
+      <dl className="mt-8 grid gap-6 border-y border-line/70 py-5 text-sm sm:grid-cols-3">
+        <div><dt className="text-[11px] uppercase tracking-[0.16em] text-muted">Category</dt><dd className="mt-1 text-fg">{p.category}</dd></div>
+        {p.role && <div><dt className="text-[11px] uppercase tracking-[0.16em] text-muted">Role</dt><dd className="mt-1 text-fg">{p.role}</dd></div>}
+        <div><dt className="text-[11px] uppercase tracking-[0.16em] text-muted">Stack</dt><dd className="mt-1 text-fg">{p.tech.join(" · ")}</dd></div>
+      </dl>
+      <p className="mt-8 max-w-2xl leading-relaxed text-muted">{p.description}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm text-bg transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent">Live Demo <ArrowUpRight size={16} /></a>}
         {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"><Github size={16} /> GitHub</a>}
