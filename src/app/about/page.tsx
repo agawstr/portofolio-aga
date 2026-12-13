@@ -15,11 +15,6 @@ export default function Page() {
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button href="/contact">Get in Touch</Button>
-        {profile.cv && (
-          <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center rounded-full px-6 py-3 text-sm transition-colors hover:border-accent">
-            Download CV ↗
-          </a>
-        )}
       </div>
       <H2>Two Sides of Me</H2>
       <div className="grid gap-10 md:grid-cols-2">

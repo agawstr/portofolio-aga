@@ -5,7 +5,7 @@ import CopyEmail from "@/components/ui/CopyEmail";
 import { profile } from "@/data/profile";
 export const metadata: Metadata = { title: "Contact — Damar Tyaga Wistara", description: "Whether it's about technology, creative projects, photography, or just exchanging ideas, feel free to reach out." };
 export default function Page() {
-  const links = [["GitHub", profile.github], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram], ["Download CV", profile.cv]].filter(([, h]) => h);
+  const links = [["GitHub", profile.github], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram]].filter(([, h]) => h);
   return (
     <Container className="grid gap-16 pt-16 md:grid-cols-2 md:pt-24">
       <div>
