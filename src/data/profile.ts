@@ -61,16 +61,16 @@ export const experience: ExperienceItem[] = [
     id: "intriva-2025",
     period: "2025",
     role: "Public Relations Staff",
-    org: "INTRIVA 2025 — Department of Informatics Engineering Orientation, FILKOM UB",
+    org: "INTRIVIA 2025 — Department of Informatics Engineering Orientation (HMDTIF), FILKOM UB",
     points: [
       "Supported internal and external communication for the Department of Informatics Engineering orientation program.",
       "Assisted in sharing event information and coordinating inquiries with participants.",
     ],
     photos: [
-      { src: "/images/experience/intriva-2025/01.jpg", alt: "INTRIVA 2025 — Public Relations team, Department of Informatics Engineering, FILKOM UB" },
-      { src: "/images/experience/intriva-2025/02.jpg", alt: "INTRIVA 2025 — Department of Informatics Engineering orientation documentation", pos: "object-[50%_75%]" },
-      { src: "/images/experience/intriva-2025/03.jpg", alt: "INTRIVA 2025 — Orientation committee activities, FILKOM UB" },
-      { src: "/images/experience/intriva-2025/04.jpg", alt: "INTRIVA 2025 — Department of Informatics Engineering orientation moment" },
+      { src: "/images/experience/intriva-2025/01.jpg", alt: "INTRIVIA 2025 — Public Relations team, Department of Informatics Engineering, FILKOM UB" },
+      { src: "/images/experience/intriva-2025/02.jpg", alt: "INTRIVIA 2025 — Department of Informatics Engineering orientation documentation", pos: "object-[50%_75%]" },
+      { src: "/images/experience/intriva-2025/03.jpg", alt: "INTRIVIA 2025 — Orientation committee activities, FILKOM UB" },
+      { src: "/images/experience/intriva-2025/04.jpg", alt: "INTRIVIA 2025 — Department of Informatics Engineering orientation moment" },
     ],
   },
   {
