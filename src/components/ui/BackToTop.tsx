@@ -8,7 +8,11 @@ export default function BackToTop() {
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 420);
+    const onScroll = () => {
+      const y = window.scrollY;
+      const nearBottom = y + window.innerHeight > document.documentElement.scrollHeight - 280;
+      setShow(y > 500 && !nearBottom);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

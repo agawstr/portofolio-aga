@@ -58,20 +58,31 @@ export default function Navbar() {
       </div>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.nav
-            aria-label="Mobile"
-            initial={reduce ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={reduce ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-line bg-bg px-6 md:hidden"
-          >
-            <div className="py-4">
-              {nav.map((n) => (
-                <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={active(n.href) ? "page" : undefined} className={cn("block py-3 font-serif text-2xl transition-colors", active(n.href) ? "text-accent" : "text-fg hover:text-accent")}>{n.label}</Link>
-              ))}
-            </div>
-          </motion.nav>
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reduce ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 top-16 z-30 bg-black/50 backdrop-blur-sm md:hidden"
+            />
+            <motion.nav
+              aria-label="Mobile"
+              initial={reduce ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={reduce ? undefined : { opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-40 overflow-hidden border-t border-line bg-bg px-6 md:hidden"
+            >
+              <div className="py-4">
+                {nav.map((n) => (
+                  <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={active(n.href) ? "page" : undefined} className={cn("block py-3 font-serif text-2xl transition-colors", active(n.href) ? "text-accent" : "text-fg hover:text-accent")}>{n.label}</Link>
+                ))}
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </header>

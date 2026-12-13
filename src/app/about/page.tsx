@@ -26,9 +26,19 @@ export default function Page() {
           </div>
         </div>
         {profile.portrait && (
-          <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-line/60 bg-bg2">
-              <Image src={profile.portrait} alt={profile.name} fill sizes="320px" className="object-cover" />
+          <div className="mx-auto w-full max-w-[280px] lg:col-span-4 lg:col-start-9 lg:max-w-none">
+            <div className="relative rounded-t-[160px] rounded-b-xl border border-line/80 bg-bg2/70 p-2.5">
+              <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 font-mono text-xs text-accent/60">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 font-mono text-xs text-accent/60">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -left-2 font-mono text-xs text-accent/60">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-xs text-accent/60">+</span>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[150px] rounded-b-lg bg-bg2">
+                <Image src={profile.portrait} alt={profile.name} fill sizes="(min-width:1024px) 320px, 280px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
+              </div>
+              <div className="mt-2.5 flex items-center justify-between border-t border-dashed border-line/80 px-1 pt-2 text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span>{profile.location}</span>
+                <span>FILKOM UB</span>
+              </div>
             </div>
           </div>
         )}

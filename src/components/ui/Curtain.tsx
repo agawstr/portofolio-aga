@@ -4,7 +4,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 
 export default function Curtain({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: "some", margin: "120px 0px" });
+  const inView = useInView(ref, { once: true, amount: "some", margin: "240px 0px" });
   const reduce = useReducedMotion();
 
   return (

@@ -16,7 +16,7 @@ export const SectionHeading = ({ eyebrow, title, className }: { eyebrow?: string
 );
 export const Button = ({ href, children, variant = "solid" }: { href: string; children: React.ReactNode; variant?: "solid" | "ghost" }) => (
   <Link href={href} className={cn("group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
-    variant === "solid" ? "bg-fg text-bg hover:bg-accent hover:shadow-[0_12px_28px_-12px_rgb(var(--accent)/0.55)]" : "border border-line bg-bg/40 backdrop-blur-sm hover:border-accent hover:text-accent")}>
+    variant === "solid" ? "bg-fg text-bg hover:bg-accent hover:shadow-[0_12px_28px_-12px_rgb(var(--accent)/0.55)]" : "border border-fg/25 bg-bg2/80 text-fg backdrop-blur-sm hover:border-accent hover:text-accent")}>
     <span className="relative block overflow-hidden leading-tight">
       <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">{children}</span>
       <span aria-hidden="true" className="absolute inset-0 block translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0">{children}</span>

@@ -116,9 +116,9 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 aria-label={`Open ${p.title}`}
                 className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/40 p-2 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-bg2">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#0d0e14] p-2">
                   <Image src={p.src} alt={p.alt} fill unoptimized loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
-                    className={cn("object-cover transition-transform duration-500 group-hover:scale-105", isTall ? "object-[50%_20%]" : "object-center")} />
+                    className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]" />
                 </div>
                 <div className="mt-2 flex items-center justify-between px-0.5 text-[10px] uppercase tracking-[0.16em] text-muted">
                   <span>#{String(i + 1).padStart(2, "0")}</span>

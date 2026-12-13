@@ -16,7 +16,11 @@ export default function Page() {
           {links.map(([l, h]) => <li key={l}><a href={h} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">{l} ↗</a></li>)}
         </ul>
       </div>
-      <div className="rounded-2xl border border-line/80 bg-bg2/75 p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_16px_40px_-24px_rgb(0_0_0/0.25)] md:p-8">
+      <div className="relative rounded-sm border border-line/80 bg-bg2/65 p-6 md:p-8">
+        <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 font-mono text-xs text-accent/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 font-mono text-xs text-accent/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -left-2 font-mono text-xs text-accent/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-xs text-accent/60">+</span>
         <ContactForm />
       </div>
     </Container>
