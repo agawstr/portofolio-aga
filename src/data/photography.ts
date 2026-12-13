@@ -30,8 +30,8 @@ export const photos: Photo[] = [
   foto("concert", "concert-04.jpg", 1333, 2000),
   foto("concert", "concert-05.jpg", 2000, 1600),
   foto("event", "event-01.jpg", 1500, 2000, true),
-  foto("event", "event-02.jpg", 2000, 1125),
-  foto("event", "event-03.jpg", 2000, 1125),
+  foto("event", "event-02.jpg", 2000, 1842),
+  foto("event", "event-03.jpg", 2000, 1758),
   foto("automotive", "IMG_1379.jpg", 1600, 2400, true, "GIIAS 2025"),
   foto("automotive", "IMG_1311-2.jpg", 1600, 2400, false, "GIIAS 2025"),
   foto("automotive", "IMG_1363.jpg", 1600, 2400, false, "GIIAS 2025"),
@@ -39,5 +39,5 @@ export const photos: Photo[] = [
   foto("automotive", "IMG_1401.jpg", 1600, 2400, false, "GIIAS 2025"),
   foto("automotive", "automotive-06.jpg", 1333, 2000),
   foto("portrait", "portrait-01.jpg", 1176, 2000, true),
-  foto("portrait", "portrait-02.jpg", 1333, 2000),
+  foto("portrait", "portrait-02.jpg", 1485, 2000),
 ];
