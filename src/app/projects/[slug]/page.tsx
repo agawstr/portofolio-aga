@@ -37,8 +37,8 @@ export default async function ProjectPage({ params }: Props) {
         {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm text-bg transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent">Live Demo <ArrowUpRight size={16} /></a>}
         {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"><Github size={16} /> GitHub</a>}
       </div>
-      <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-sm bg-bg2">
-        <Image src={p.image} alt={`${p.name} preview`} fill priority unoptimized={p.image.endsWith(".svg")} sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" />
+      <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-sm border border-line/60 bg-bg2">
+        <Image src={p.image} alt={`${p.name} preview`} fill priority unoptimized sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" />
       </div>
       {p.story && (
         <div className="mt-16 space-y-10">
