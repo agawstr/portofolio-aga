@@ -24,7 +24,7 @@ export default function ProjectCard({ p, large = false, index }: { p: Project; l
           {p.tech.map((t) => <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">{t}</li>)}
         </ul>
         <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
-          {p.story && <Link href={`/projects/${p.id}`} className="group/link inline-flex items-center gap-1 transition-colors hover:text-accent">Details <ArrowRight size={14} className="transition-transform duration-300 group-hover/link:translate-x-1" /></Link>}
+          {p.story && <Link href={`/projects/${p.id}`} aria-label={`View ${p.name} details`} className="group/link inline-flex items-center gap-1 transition-colors hover:text-accent">Details <ArrowRight size={14} className="transition-transform duration-300 group-hover/link:translate-x-1" /></Link>}
           {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="group/link inline-flex items-center gap-1 transition-colors hover:text-accent">Live Demo <ArrowUpRight size={14} className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" /></a>}
           {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="group/link inline-flex items-center gap-1 transition-colors hover:text-accent"><Github size={14} className="transition-transform duration-300 group-hover/link:scale-110" /> GitHub</a>}
         </div>

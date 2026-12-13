@@ -51,7 +51,7 @@ export default function Home() {
             </h1>
             <p className="rise rise-3 mt-6 max-w-xl leading-relaxed text-muted md:mt-8">{profile.intro}</p>
             <div className="rise rise-4 mt-8 flex flex-wrap gap-3 md:mt-10">
-              <Button href="/photography">View Photography</Button><Button href="/projects" variant="ghost">Explore My Projects</Button>
+              <Button href="/projects">Explore My Projects</Button><Button href="/photography" variant="ghost">View Photography</Button>
             </div>
           </div>
           <div className="rise rise-2 mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
