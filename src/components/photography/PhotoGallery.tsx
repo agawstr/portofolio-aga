@@ -96,19 +96,23 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       </div>
       {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : view === "sheet" ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {list.map((p, i) => (
-            <button key={p.id} type="button" onClick={() => setIdx(i)} aria-label={`Open ${p.title}`}
-              className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/30 p-2 text-left transition-colors hover:border-accent/60">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-bg2">
-                <Image src={p.src} alt={p.alt} fill unoptimized={isSvg(p)} loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
-                  className={cn("object-cover transition-transform duration-500 group-hover:scale-105", p.category === "portrait" ? "object-[50%_20%]" : "object-center")} />
-              </div>
-              <div className="mt-2 flex items-center justify-between px-0.5 text-[10px] uppercase tracking-[0.16em] text-muted">
-                <span>#{String(i + 1).padStart(2, "0")}</span>
-                <span className="truncate">{p.category}</span>
-              </div>
-            </button>
-          ))}
+          {list.map((p, i) => {
+            const d = dims(p);
+            const isTall = d.height > d.width && p.category !== "landscape";
+            return (
+              <button key={p.id} type="button" onClick={() => setIdx(i)} aria-label={`Open ${p.title}`}
+                className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/30 p-2 text-left transition-colors hover:border-accent/60">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-bg2">
+                  <Image src={p.src} alt={p.alt} fill unoptimized loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
+                    className={cn("object-cover transition-transform duration-500 group-hover:scale-105", isTall ? "object-[50%_20%]" : "object-center")} />
+                </div>
+                <div className="mt-2 flex items-center justify-between px-0.5 text-[10px] uppercase tracking-[0.16em] text-muted">
+                  <span>#{String(i + 1).padStart(2, "0")}</span>
+                  <span className="truncate">{p.category}</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       ) : (
         <>
@@ -117,7 +121,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               {list.map((p, i) => (
                 <motion.button layout key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIdx(i)}
                   aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left [break-inside:avoid]">
-                  <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized={isSvg(p)} loading="lazy" sizes="(min-width:640px) 50vw, 100vw"
+                  <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized loading="lazy" sizes="(min-width:640px) 50vw, 100vw"
                     className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
                   <span className="glass pointer-events-none absolute inset-x-3 bottom-3 translate-y-[140%] rounded-md px-3 py-2 text-xs opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"><span className="block font-medium">{p.title}</span><span className="block capitalize text-muted">{p.category}</span></span>
                   {p.placeholder && <span className="absolute left-2 top-2 rounded bg-bg/80 px-2 py-0.5 text-[10px] tracking-widest text-muted">PLACEHOLDER</span>}
@@ -131,7 +135,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 {col.map(({ photo: p, idx: i }) => (
                   <motion.button layout key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={() => setIdx(i)}
                     aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left">
-                    <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized={isSvg(p)} loading="lazy" sizes="33vw"
+                    <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized loading="lazy" sizes="33vw"
                       className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
                     <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-white/80" />
@@ -159,7 +163,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
             <button aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 sm:grid"><ChevronLeft /></button>
             <button aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 sm:grid"><ChevronRight /></button>
             <div className="relative flex-1 p-4 sm:p-6 md:p-12" onClick={(e) => e.stopPropagation()}>
-              <Image key={cur.id} src={cur.src} alt={cur.alt} fill unoptimized={isSvg(cur)} sizes="100vw" priority className="object-contain p-2 sm:p-6 md:p-14" />
+              <Image key={cur.id} src={cur.src} alt={cur.alt} fill unoptimized sizes="100vw" priority className="object-contain p-2 sm:p-6 md:p-14" />
             </div>
             <div className="flex items-center justify-between gap-4 px-6 pb-6 sm:block sm:text-center" onClick={(e) => e.stopPropagation()}>
               <button aria-label="Previous photo" onClick={() => step(-1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20 sm:hidden"><ChevronLeft size={18} /></button>
