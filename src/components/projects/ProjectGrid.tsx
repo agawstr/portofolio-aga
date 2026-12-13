@@ -21,7 +21,7 @@ export default function ProjectGrid() {
       <motion.div layout className="grid gap-6 md:grid-cols-2 md:gap-8">
         <AnimatePresence initial={false} mode="popLayout">
           {list.map((p, i) => {
-            const full = list.length > 1 && list.length % 2 === 1 && i === list.length - 1;
+            const full = list.length > 1 && list.length % 2 === 1 && i === 0;
             return (
               <motion.div key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={full ? "h-full md:col-span-2" : "h-full"}>
                 <ProjectCard p={p} large={full} />

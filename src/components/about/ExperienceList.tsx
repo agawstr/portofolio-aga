@@ -89,7 +89,7 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
               <X size={20} />
             </button>
             <div className="relative flex-1 p-6 md:p-12" onClick={(ev) => ev.stopPropagation()}>
-              <Image src={active.src} alt={active.alt} fill sizes="100vw" priority className="object-contain p-6 md:p-14" />
+              <Image src={active.src} alt={active.alt} fill unoptimized sizes="100vw" priority className="object-contain p-6 md:p-14" />
             </div>
             <p className="px-6 pb-6 text-center text-sm text-white/75" onClick={(ev) => ev.stopPropagation()}>{active.alt}</p>
           </motion.div>
