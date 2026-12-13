@@ -84,6 +84,9 @@ export const experience: ExperienceItem[] = [
     ],
     photos: [
       { src: "/images/experience/cravier-2023/01.jpg", alt: "CRAVIER 2023 Performing Arts — Documentation Division team" },
+      { src: "/images/experience/cravier-2023/02.jpg", alt: "CRAVIER 2023 Performing Arts — Stage and event documentation at Gambir Expo Kemayoran" },
+      { src: "/images/experience/cravier-2023/03.jpg", alt: "CRAVIER 2023 Performing Arts — Documentation coverage at Gambir Expo Kemayoran" },
+      { src: "/images/experience/cravier-2023/04.jpg", alt: "CRAVIER 2023 Performing Arts — Festival highlights, SMA Labschool Cibubur" },
     ],
   },
   {
