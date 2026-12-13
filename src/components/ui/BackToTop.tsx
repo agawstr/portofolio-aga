@@ -28,7 +28,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduce ? undefined : { opacity: 0, y: 12, scale: 0.92 }}
           transition={{ duration: 0.2 }}
-          className="glass fixed bottom-5 right-5 z-40 inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium text-fg shadow-lg transition-colors hover:border-accent hover:text-accent"
+          className="glass fixed bottom-5 right-5 z-20 inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium text-fg shadow-lg transition-colors hover:border-accent hover:text-accent"
         >
           <ArrowUp size={14} />
           <span className="hidden sm:inline">Top</span>

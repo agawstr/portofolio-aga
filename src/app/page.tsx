@@ -56,10 +56,6 @@ export default function Home() {
           </div>
           <div className="rise rise-2 mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
             <div className="relative rounded-t-[180px] rounded-b-xl border border-line/80 bg-bg2/70 p-3 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.45)]">
-              <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 font-mono text-xs text-accent/60">+</span>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 font-mono text-xs text-accent/60">+</span>
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -left-2 font-mono text-xs text-accent/60">+</span>
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-xs text-accent/60">+</span>
               <div className="relative aspect-[4/5] overflow-hidden rounded-t-[170px] rounded-b-lg bg-bg2">
                 {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:1024px) 33vw, 384px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
                   : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
@@ -72,10 +68,10 @@ export default function Home() {
           </div>
         </Container>
         <Container className="mt-14 md:mt-20">
-          <div className="grid grid-cols-2 border-y border-line/70 text-[11px] uppercase tracking-[0.16em] text-muted md:grid-cols-4">
-            <div className="border-b border-r border-dashed border-line/70 px-3 py-3.5 md:border-b-0">Informatics · FILKOM UB</div>
-            <div className="border-b border-dashed border-line/70 px-3 py-3.5 md:border-b-0 md:border-r">Web &amp; UI/UX Design</div>
-            <div className="border-r border-dashed border-line/70 px-3 py-3.5">Photography · {photos.length} Frames</div>
+          <div className="grid grid-cols-2 border-y border-line/70 text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[11px] sm:tracking-[0.16em] md:grid-cols-4">
+            <div className="border-b border-r border-dashed border-line/70 px-3 py-3.5 md:border-b-0">FILKOM · UB</div>
+            <div className="border-b border-dashed border-line/70 px-3 py-3.5 md:border-b-0 md:border-r">Web &amp; UI/UX</div>
+            <div className="border-r border-dashed border-line/70 px-3 py-3.5">Photo · {photos.length}&nbsp;Frames</div>
             <div className="px-3 py-3.5">{profile.location}</div>
           </div>
         </Container>
