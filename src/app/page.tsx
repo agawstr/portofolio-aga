@@ -55,16 +55,28 @@ export default function Home() {
             </div>
           </div>
           <div className="rise rise-2 mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
-            <div className="rounded-lg border border-line/70 bg-bg2/40 p-2.5 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.45)]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-bg2">
+            <div className="relative rounded-t-[180px] rounded-b-xl border border-line/80 bg-bg2/70 p-3 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.45)]">
+              <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 font-mono text-xs text-accent/60">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 font-mono text-xs text-accent/60">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -left-2 font-mono text-xs text-accent/60">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-xs text-accent/60">+</span>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[170px] rounded-b-lg bg-bg2">
                 {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:1024px) 33vw, 384px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
                   : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
               </div>
-              <div className="mt-2.5 flex items-center justify-between px-1 text-[10px] uppercase tracking-[0.16em] text-muted">
+              <div className="mt-3 flex items-center justify-between border-t border-dashed border-line/80 px-1 pt-2.5 text-[10px] uppercase tracking-[0.16em] text-muted">
                 <span>{profile.location}</span>
                 <span>FILKOM UB</span>
               </div>
             </div>
+          </div>
+        </Container>
+        <Container className="mt-14 md:mt-20">
+          <div className="grid grid-cols-2 border-y border-line/70 text-[11px] uppercase tracking-[0.16em] text-muted md:grid-cols-4">
+            <div className="border-b border-r border-dashed border-line/70 px-3 py-3.5 md:border-b-0">Informatics · FILKOM UB</div>
+            <div className="border-b border-dashed border-line/70 px-3 py-3.5 md:border-b-0 md:border-r">Web &amp; UI/UX Design</div>
+            <div className="border-r border-dashed border-line/70 px-3 py-3.5">Photography · {photos.length} Frames</div>
+            <div className="px-3 py-3.5">{profile.location}</div>
           </div>
         </Container>
       </section>
@@ -104,7 +116,7 @@ export default function Home() {
           <p className="text-xs uppercase tracking-[0.16em] text-muted">02 / WORKS</p>
         </div>
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-          {featured.map((p, i) => <Reveal key={p.id} delay={(i % 2) * 0.08} className="h-full"><ProjectCard p={p} /></Reveal>)}
+          {featured.map((p, i) => <Reveal key={p.id} delay={(i % 2) * 0.08} className="h-full"><ProjectCard p={p} index={i} /></Reveal>)}
         </div>
         <Link href="/projects" className="group mt-12 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">All projects <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>

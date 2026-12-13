@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 import Curtain from "@/components/ui/Curtain";
-export default function ProjectCard({ p, large = false }: { p: Project; large?: boolean }) {
+export default function ProjectCard({ p, large = false, index }: { p: Project; large?: boolean; index?: number }) {
   return (
     <article className={cn("card-sheen group flex h-full flex-col rounded-xl border border-line/80 bg-bg2/80 p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_12px_32px_-20px_rgb(0_0_0/0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-bg2 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_24px_52px_-24px_rgb(var(--accent)/0.38)]", large && "lg:grid lg:grid-cols-5 lg:items-center lg:gap-10")}>
       <Curtain className={cn("relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-md bg-bg2 ring-1 ring-inset ring-white/10", large && "lg:col-span-3")}>
@@ -13,7 +13,12 @@ export default function ProjectCard({ p, large = false }: { p: Project; large?: 
         <span className="glass pointer-events-none absolute left-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-fg/90">{p.filter}</span>
       </Curtain>
       <div className={cn("flex min-w-0 flex-1 flex-col pt-5", large && "lg:col-span-2 lg:pt-0")}>
-        <p className="text-xs uppercase tracking-[0.14em] text-muted">{p.category}</p>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-xs uppercase tracking-[0.14em] text-muted">{p.category}</p>
+          {typeof index === "number" && (
+            <span className="font-serif text-2xl italic leading-none text-accent/70">{String(index + 1).padStart(2, "0")}</span>
+          )}
+        </div>
         <h3 className={cn("mt-2 break-words font-serif", large ? "text-3xl lg:text-4xl" : "text-2xl sm:text-3xl")}>{p.name}</h3>
         {p.role && <p className="mt-1 text-xs text-muted">Role: {p.role}</p>}
         <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
