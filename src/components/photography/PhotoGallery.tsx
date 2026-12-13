@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Columns3, LayoutGrid, X } from "lucide-react";
 import type { Photo } from "@/types";
 import { photoCategories } from "@/data/photography";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,7 @@ const distribute = (items: Photo[], cols: number) => {
 
 export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   const [cat, setCat] = useState<string>("all");
+  const [view, setView] = useState<"masonry" | "sheet">("masonry");
   const [idx, setIdx] = useState<number | null>(null);
   const cats = catsFor(photos);
   useEffect(() => {
@@ -66,20 +67,50 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   }, [isOpen]);
   const cur = idx !== null ? list[idx] : null;
   const touchX = useRef(0);
+  const curDims = cur ? dims(cur) : null;
+  const curOrient = curDims ? (curDims.height > curDims.width ? "PORTRAIT" : curDims.width > curDims.height ? "LANDSCAPE" : "SQUARE") : "";
   return (
     <>
-      {cats.length > 2 && (
-        <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap gap-2">
-          {cats.map((c) => (
-            <button key={c} onClick={() => selectCat(c)} aria-pressed={cat === c}
-              className={cn("relative rounded-full border px-4 py-1.5 text-sm capitalize transition-colors duration-200 active:scale-95", cat === c ? "border-fg text-bg" : "glass text-muted hover:border-accent hover:text-fg")}>
-              {cat === c && <motion.span layoutId="photo-cat-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 -z-10 rounded-full bg-fg" />}
-              {c}
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        {cats.length > 2 ? (
+          <div role="group" aria-label="Filter photos" className="flex flex-wrap gap-2">
+            {cats.map((c) => (
+              <button key={c} onClick={() => selectCat(c)} aria-pressed={cat === c}
+                className={cn("relative rounded-full border px-4 py-1.5 text-sm capitalize transition-colors duration-200 active:scale-95", cat === c ? "border-fg text-bg" : "glass text-muted hover:border-accent hover:text-fg")}>
+                {cat === c && <motion.span layoutId="photo-cat-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 -z-10 rounded-full bg-fg" />}
+                {c}
+              </button>
+            ))}
+          </div>
+        ) : <div />}
+        <div role="group" aria-label="Gallery view mode" className="glass inline-flex rounded-full p-1">
+          <button type="button" onClick={() => setView("masonry")} aria-pressed={view === "masonry"} title="Masonry view"
+            className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-colors", view === "masonry" ? "bg-fg text-bg" : "text-muted hover:text-fg")}>
+            <Columns3 size={13} /><span className="hidden sm:inline">Masonry</span>
+          </button>
+          <button type="button" onClick={() => setView("sheet")} aria-pressed={view === "sheet"} title="Contact sheet view"
+            className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-colors", view === "sheet" ? "bg-fg text-bg" : "text-muted hover:text-fg")}>
+            <LayoutGrid size={13} /><span className="hidden sm:inline">Contact Sheet</span>
+          </button>
+        </div>
+      </div>
+      {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : view === "sheet" ? (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {list.map((p, i) => (
+            <button key={p.id} type="button" onClick={() => setIdx(i)} aria-label={`Open ${p.title}`}
+              className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/30 p-2 text-left transition-colors hover:border-accent/60">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-bg2">
+                <Image src={p.src} alt={p.alt} fill unoptimized={isSvg(p)} loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
+                  className={cn("object-cover transition-transform duration-500 group-hover:scale-105", p.category === "portrait" ? "object-[50%_20%]" : "object-center")} />
+              </div>
+              <div className="mt-2 flex items-center justify-between px-0.5 text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span>#{String(i + 1).padStart(2, "0")}</span>
+                <span className="truncate">{p.category}</span>
+              </div>
             </button>
           ))}
         </div>
-      )}
-      {list.length === 0 ? <p className="py-20 text-center text-muted">No photos in this category yet.</p> : (
+      ) : (
         <>
           <motion.div layout className="columns-1 gap-4 sm:columns-2 lg:hidden [&>*]:mb-4">
             <AnimatePresence initial={false} mode="popLayout">
@@ -102,6 +133,11 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                     aria-label={`Open ${p.title}`} className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left">
                     <Image src={p.src} alt={p.alt} {...dims(p)} unoptimized={isSvg(p)} loading="lazy" sizes="33vw"
                       className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-white/80" />
+                      <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-white/80" />
+                      <span className="absolute left-2 top-1.5 text-[10px] tracking-[0.18em] text-white/85">#{String(i + 1).padStart(2, "0")}</span>
+                    </span>
                     <span className="glass pointer-events-none absolute inset-x-3 bottom-3 translate-y-[140%] rounded-md px-3 py-2 text-xs opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"><span className="block font-medium">{p.title}</span><span className="block capitalize text-muted">{p.category}</span></span>
                     {p.placeholder && <span className="absolute left-2 top-2 rounded bg-bg/80 px-2 py-0.5 text-[10px] tracking-widest text-muted">PLACEHOLDER</span>}
                   </motion.button>
@@ -129,7 +165,9 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               <button aria-label="Previous photo" onClick={() => step(-1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20 sm:hidden"><ChevronLeft size={18} /></button>
               <div className="min-w-0 text-center">
                 <p className="truncate font-serif text-lg sm:text-xl">{cur.title}{cur.year ? ` · ${cur.year}` : ""}</p>
-                <p className="mt-1 text-xs uppercase tracking-widest text-white/60">{cur.category}</p>
+                <p className="mt-1 text-xs uppercase tracking-widest text-white/60">
+                  {cur.category} · {curOrient} · #{String((idx ?? 0) + 1).padStart(2, "0")}/{String(list.length).padStart(2, "0")}
+                </p>
                 {cur.caption && <p className="mt-2 text-sm text-white/70">{cur.caption}</p>}
               </div>
               <button aria-label="Next photo" onClick={() => step(1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20 sm:hidden"><ChevronRight size={18} /></button>

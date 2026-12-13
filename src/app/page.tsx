@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Container, SectionHeading, Button } from "@/components/ui/Primitives";
 import Reveal from "@/components/ui/Reveal";
 import Curtain from "@/components/ui/Curtain";
+import HeroGlow from "@/components/ui/HeroGlow";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { projects } from "@/data/projects";
 import { photos } from "@/data/photography";
@@ -15,9 +16,7 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden pb-16 pt-12 md:pb-24 md:pt-20 lg:pt-28">
-        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 opacity-70" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[440px] w-[760px] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at center, rgb(var(--accent) / 0.18) 0%, transparent 68%)" }} />
-        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-20 -z-10 h-[320px] w-[420px]" style={{ background: "radial-gradient(ellipse at center, rgb(14 165 233 / 0.11) 0%, transparent 70%)" }} />
+        <HeroGlow />
         <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
             <div className="rise mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line/80 bg-bg/60 px-3.5 py-1.5 backdrop-blur-md">
@@ -78,7 +77,7 @@ export default function Home() {
             </p>
             <h2 className="font-serif text-4xl leading-tight text-[#eeeff5] md:text-5xl">Through the lens</h2>
           </div>
-          <p className="text-xs uppercase tracking-[0.16em] text-white/50">7 categories · {photos.length} frames</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-white/50">01 / LENS · 7 categories · {photos.length} frames</p>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {pick.map((p, i) => (
@@ -86,6 +85,13 @@ export default function Home() {
               <Link href="/photography" aria-label={`Open photography gallery — ${p.title}`} className="group relative block h-full w-full overflow-hidden rounded-md bg-white/5 ring-1 ring-inset ring-white/10">
                 <Image src={p.src} alt={p.alt} fill unoptimized={p.src.endsWith(".svg")} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
                   className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${p.category === "portrait" ? "object-[50%_20%]" : "object-center"}`} />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-white/80" />
+                  <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-white/80" />
+                  <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-white/80" />
+                  <span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-white/80" />
+                  <span className="absolute left-2 top-1.5 text-[10px] tracking-[0.18em] text-white/80">#{String(i + 1).padStart(2, "0")}</span>
+                </span>
               </Link>
             </Curtain>
           ))}
@@ -93,15 +99,24 @@ export default function Home() {
         <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-[#9ea2f2]">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>
       <section className="py-14 md:py-20"><Container>
-        <SectionHeading eyebrow="Selected work" title="Featured Works" />
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-line/60 pb-6 md:mb-14">
+          <SectionHeading eyebrow="Selected work" title="Featured Works" className="!mb-0" />
+          <p className="text-xs uppercase tracking-[0.16em] text-muted">02 / WORKS</p>
+        </div>
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
           {featured.map((p, i) => <Reveal key={p.id} delay={(i % 2) * 0.08} className="h-full"><ProjectCard p={p} /></Reveal>)}
         </div>
         <Link href="/projects" className="group mt-12 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">All projects <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>
-      <section className="py-12 md:py-16"><Container className="grid gap-10 md:grid-cols-2">
-        {[["01 — Technology", "/projects", "Building web and mobile applications, and thinking about how design shapes the experience of using them."], ["02 — Photography", "/photography", "Capturing events, concerts, landscapes, and candid moments — then shaping them in Lightroom and CapCut."]].map(([t, href, d]) => (
-          <Reveal key={t}><Link href={href} className="group -mx-4 block h-full rounded-lg border-t border-line px-4 pb-6 pt-6 transition-all duration-300 hover:border-accent/70 hover:bg-bg2/45 hover:shadow-[0_18px_40px_-28px_rgb(var(--accent)/0.35)]"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
+      <section className="py-12 md:py-16"><Container>
+        <div className="mb-8 flex items-center justify-between border-b border-line/60 pb-3 text-xs uppercase tracking-[0.16em] text-muted">
+          <span>Two disciplines</span>
+          <span>03 / DISCIPLINES</span>
+        </div>
+        <div className="grid gap-10 md:grid-cols-2">
+          {[["01 — Technology", "/projects", "Building web and mobile applications, and thinking about how design shapes the experience of using them."], ["02 — Photography", "/photography", "Capturing events, concerts, landscapes, and candid moments — then shaping them in Lightroom and CapCut."]].map(([t, href, d]) => (
+            <Reveal key={t}><Link href={href} className="group -mx-4 block h-full rounded-lg border-t border-line px-4 pb-6 pt-6 transition-all duration-300 hover:border-accent/70 hover:bg-bg2/45 hover:shadow-[0_18px_40px_-28px_rgb(var(--accent)/0.35)]"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
+        </div>
       </Container></section>
       <section className="pt-12 md:pt-16"><Container>
         <div className="relative overflow-hidden rounded-2xl border border-line/70 bg-bg2/35 px-6 py-14 text-center md:px-12 md:py-20">

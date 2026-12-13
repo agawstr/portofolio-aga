@@ -42,7 +42,7 @@ export default function Navbar() {
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-              className={cn("group relative py-1 text-sm transition-colors", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
+              className={cn("group relative py-1 text-sm transition-all duration-200 hover:-translate-y-0.5", active(n.href) ? "text-fg" : "text-muted hover:text-fg")}>
               {n.label}
               <span className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300", active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
             </Link>
