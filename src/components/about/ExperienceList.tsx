@@ -31,7 +31,7 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
                 </ul>
               )}
               {e.photos.length > 0 && (
-                <div className={e.photos.length === 1 ? "mt-4 max-w-[260px]" : "mt-4 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4"}>
+                <div className={e.photos.length === 1 ? "mt-4 max-w-sm" : "mt-4 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4"}>
                   {e.photos.slice(0, 4).map((p) => (
                     <button
                       key={p.src}
@@ -44,9 +44,10 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
                         src={p.src}
                         alt={p.alt}
                         fill
+                        unoptimized
                         loading="lazy"
-                        sizes={e.photos.length === 1 ? "260px" : "(min-width:640px) 160px, 45vw"}
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        sizes={e.photos.length === 1 ? "(min-width:640px) 384px, 90vw" : "(min-width:640px) 240px, 45vw"}
+                        className="object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-105"
                       />
                     </button>
                   ))}
