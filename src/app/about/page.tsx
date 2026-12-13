@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Button, Container } from "@/components/ui/Primitives";
 import ExperienceList from "@/components/about/ExperienceList";
 import { education, experience, interests, languages, profile, tools } from "@/data/profile";
@@ -7,14 +8,25 @@ const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mb-8 
 export default function Page() {
   return (
     <Container className="pt-16 md:pt-24">
-      <h1 className="font-serif text-5xl md:text-7xl">Hi, I&apos;m Damar.</h1>
-      <p className="mt-4 text-sm text-muted">{profile.location}</p>
-      <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted">
-        <p>I&apos;m Damar Tyaga Wistara, but you can call me Aga — an Informatics Engineering student who enjoys exploring technology, building applications, and understanding how design can give users a good experience.</p>
-        <p>Outside of application development, I also enjoy photography and visual documentation as a way to capture moments and tell stories.</p>
-      </div>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Button href="/contact">Get in Touch</Button>
+      <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h1 className="font-serif text-5xl md:text-7xl">Hi, I&apos;m Damar.</h1>
+          <p className="mt-4 text-sm text-muted">{profile.location}</p>
+          <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted">
+            <p>I&apos;m Damar Tyaga Wistara, but you can call me Aga — an Informatics Engineering student who enjoys exploring technology, building applications, and understanding how design can give users a good experience.</p>
+            <p>Outside of application development, I also enjoy photography and visual documentation as a way to capture moments and tell stories.</p>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/contact">Get in Touch</Button>
+          </div>
+        </div>
+        {profile.portrait && (
+          <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-line/60 bg-bg2">
+              <Image src={profile.portrait} alt={profile.name} fill sizes="320px" className="object-cover" />
+            </div>
+          </div>
+        )}
       </div>
       <H2>Two Sides of Me</H2>
       <div className="grid gap-10 md:grid-cols-2">

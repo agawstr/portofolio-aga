@@ -18,11 +18,11 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={inter.variable}>
-      <body id="top">
+      <body id="top" className="flex min-h-screen flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-bg">Skip to content</a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <ScrollProgress /><Navbar /><main id="content">{children}</main><Footer />
+          <ScrollProgress /><Navbar /><main id="content" className="flex-1">{children}</main><Footer />
         </ThemeProvider>
       </body>
     </html>

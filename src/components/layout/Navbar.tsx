@@ -33,7 +33,7 @@ export default function Navbar() {
   }, [open]);
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/60 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
         <Link href="/" className="text-xs font-medium tracking-[0.14em] sm:text-sm sm:tracking-[0.2em]">{profile.short}</Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

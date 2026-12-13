@@ -70,7 +70,7 @@ export default function Home() {
             <Curtain key={p.id} delay={i * 0.06} className={i === 0 ? "col-span-2 row-span-2 aspect-[4/3]" + (pick.length > 1 ? " md:aspect-auto" : "") : "aspect-[4/3]"}>
               <Link href="/photography" aria-label={`Open photography gallery — ${p.title}`} className="group relative block h-full w-full overflow-hidden rounded-sm bg-bg2">
                 <Image src={p.src} alt={p.alt} fill unoptimized={p.src.endsWith(".svg")} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
-                  className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${p.category === "portrait" ? "object-top" : ""}`} />
+                  className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${p.category === "portrait" || p.category === "concert" || p.category === "event" ? "object-top" : ""}`} />
               </Link>
             </Curtain>
           ))}

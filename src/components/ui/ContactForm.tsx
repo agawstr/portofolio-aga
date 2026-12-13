@@ -14,12 +14,12 @@ export default function ContactForm() {
     setErr(""); setOk(true);
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Message from " + name)}&body=${encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")")}`;
   };
-  const f = "w-full border-b border-line bg-transparent py-3 outline-none focus:border-accent";
+  const f = "w-full border-b border-line bg-transparent py-3 outline-none focus-visible:outline-none focus:border-accent";
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
       <label className="block text-sm text-muted">Name<input name="name" autoComplete="name" required className={f} /></label>
       <label className="block text-sm text-muted">Email<input name="email" autoComplete="email" required type="email" className={f} /></label>
-      <label className="block text-sm text-muted">Message<textarea name="message" required rows={4} className={f} /></label>
+      <label className="block text-sm text-muted">Message<textarea name="message" required rows={4} className={`${f} resize-none`} /></label>
       <button className="rounded-full bg-fg px-6 py-3 text-sm text-bg hover:bg-accent">Open in email app</button>
       <p role="status" className={err ? "text-sm text-red-600 dark:text-red-400" : "text-sm text-accent"}>{err || (ok ? "Opening your email app…" : "")}</p>
     </form>

@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import { cn } from "@/lib/utils";
-const filters = ["All", "Web Development", "UI/UX", "Mobile Application", "AI & Innovation"] as const;
+const allFilters = ["All", "Web Development", "UI/UX", "Mobile Application", "AI & Innovation"] as const;
+const filters = allFilters.filter((x) => x === "All" || projects.some((p) => p.filter === x));
 export default function ProjectGrid() {
   const [f, setF] = useState<string>("All");
   const list = f === "All" ? projects : projects.filter((p) => p.filter === f);

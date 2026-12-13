@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact — Damar Tyaga Wistara", de
 export default function Page() {
   const links = [["GitHub", profile.github], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram]].filter(([, h]) => h);
   return (
-    <Container className="grid gap-16 pt-16 md:grid-cols-2 md:pt-24">
+    <Container className="grid gap-12 pt-16 lg:grid-cols-2 lg:gap-16 md:pt-24">
       <div>
         <h1 className="font-serif text-5xl md:text-7xl">Let&apos;s Connect.</h1>
         <p className="mt-6 max-w-md text-muted">Whether it&apos;s about technology, creative projects, photography, or just exchanging ideas, feel free to reach out.</p>
