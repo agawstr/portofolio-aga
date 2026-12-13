@@ -69,19 +69,28 @@ export default function Home() {
           </div>
         </Container>
       </section>
-      <section className="py-14 md:py-20"><Container>
-        <SectionHeading eyebrow="Photography" title="Through the lens" />
+      <section className="relative border-y border-white/10 bg-[#0d0e14] py-16 text-[#eeeff5] md:py-24"><Container>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
+          <div>
+            <p className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-white/60">
+              <span aria-hidden="true" className="h-px w-5 bg-[#9ea2f2]" />
+              Photography
+            </p>
+            <h2 className="font-serif text-4xl leading-tight text-[#eeeff5] md:text-5xl">Through the lens</h2>
+          </div>
+          <p className="text-xs uppercase tracking-[0.16em] text-white/50">7 categories · {photos.length} frames</p>
+        </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {pick.map((p, i) => (
             <Curtain key={p.id} delay={i * 0.06} className={i === 0 ? "col-span-2 row-span-2 aspect-[4/3]" + (pick.length > 1 ? " md:aspect-auto" : "") : "aspect-[4/3]"}>
-              <Link href="/photography" aria-label={`Open photography gallery — ${p.title}`} className="group relative block h-full w-full overflow-hidden rounded-sm bg-bg2">
+              <Link href="/photography" aria-label={`Open photography gallery — ${p.title}`} className="group relative block h-full w-full overflow-hidden rounded-md bg-white/5 ring-1 ring-inset ring-white/10">
                 <Image src={p.src} alt={p.alt} fill unoptimized={p.src.endsWith(".svg")} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
                   className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${p.category === "portrait" ? "object-[50%_20%]" : "object-center"}`} />
               </Link>
             </Curtain>
           ))}
         </div>
-        <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+        <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-[#9ea2f2]">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>
       <section className="py-14 md:py-20"><Container>
         <SectionHeading eyebrow="Selected work" title="Featured Works" />
