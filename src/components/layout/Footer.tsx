@@ -5,7 +5,7 @@ import { ArrowUp } from "lucide-react";
 export default function Footer() {
   const links = [["GitHub", profile.github], ["LinkedIn", profile.linkedin], ["Instagram", profile.instagram], ["Email", profile.email ? `mailto:${profile.email}` : ""]].filter(([, h]) => h);
   return (
-    <footer className="mt-20 border-t border-line py-12">
+    <footer className="mt-24 border-t border-line/80 bg-bg2/50 py-14">
       <Container className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-sm font-medium tracking-[0.2em]">{profile.short}</p>
