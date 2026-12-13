@@ -53,6 +53,8 @@ export const experience: ExperienceItem[] = [
     },
     photos: [
       { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Documentation Division (PDD) team in Desa Genengan, Blitar" },
+      { src: "/images/experience/mmd-2026/02.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Community service program in Desa Genengan, Blitar" },
+      { src: "/images/experience/mmd-2026/03.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Coordination with Desa Genengan village officials" },
     ],
   },
   {
