@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { nav } from "@/data/navigation";
 import { profile } from "@/data/profile";
@@ -24,6 +25,7 @@ function ThemeToggle() {
 export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     if (!open) return;
@@ -49,16 +51,27 @@ export default function Navbar() {
         <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
           <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
-            className="grid h-9 w-9 place-items-center rounded-full glass">{open ? <X size={16} /> : <Menu size={16} />}</button>
+            className="grid h-9 w-9 place-items-center rounded-full glass transition-transform duration-200 active:scale-90">{open ? <X size={16} /> : <Menu size={16} />}</button>
         </div>
       </div>
-      {open && (
-        <nav aria-label="Mobile" className="border-t border-line bg-bg px-6 py-4 md:hidden">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={active(n.href) ? "page" : undefined} className={cn("block py-3 font-serif text-2xl", active(n.href) ? "text-accent" : "text-fg")}>{n.label}</Link>
-          ))}
-        </nav>
-      )}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.nav
+            aria-label="Mobile"
+            initial={reduce ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={reduce ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-line bg-bg px-6 md:hidden"
+          >
+            <div className="py-4">
+              {nav.map((n) => (
+                <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={active(n.href) ? "page" : undefined} className={cn("block py-3 font-serif text-2xl transition-colors", active(n.href) ? "text-accent" : "text-fg hover:text-accent")}>{n.label}</Link>
+              ))}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
