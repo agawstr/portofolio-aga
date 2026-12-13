@@ -4,7 +4,12 @@ import { Button, Container } from "@/components/ui/Primitives";
 import ExperienceList from "@/components/about/ExperienceList";
 import { education, experience, interests, languages, profile, tools } from "@/data/profile";
 export const metadata: Metadata = { title: "About — Damar Tyaga Wistara" };
-const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mb-8 mt-24 font-serif text-3xl">{children}</h2>;
+const H2 = ({ num, children }: { num: string; children: React.ReactNode }) => (
+  <div className="mb-8 mt-24 flex items-baseline gap-4 border-b border-line/60 pb-4">
+    <span className="text-xs font-medium tracking-[0.18em] text-accent">{num}</span>
+    <h2 className="font-serif text-3xl md:text-4xl">{children}</h2>
+  </div>
+);
 export default function Page() {
   return (
     <Container className="pt-16 md:pt-24">
@@ -28,13 +33,13 @@ export default function Page() {
           </div>
         )}
       </div>
-      <H2>Two Sides of Me</H2>
+      <H2 num="01">Two Sides of Me</H2>
       <div className="grid gap-10 md:grid-cols-2">
         {Object.entries(interests).map(([k, v], i) => (
-          <section key={k} className="border-t border-line pt-6"><p className="text-xs tracking-widest text-muted">0{i + 1}</p><h3 className="font-serif text-3xl">{k}</h3>
+          <section key={k} className="rounded-lg border border-line/60 bg-bg2/20 p-6"><p className="text-xs tracking-widest text-accent">0{i + 1}</p><h3 className="mt-1 font-serif text-3xl">{k}</h3>
             <ul className="mt-4 space-y-2 text-muted">{v.map((x) => <li key={x}>{x}</li>)}</ul></section>))}
       </div>
-      <H2>Education</H2>
+      <H2 num="02">Education</H2>
       <ol className="space-y-8">
         {education.map((e) => (
           <li key={e.school} className="grid gap-2 border-t border-line pt-6 md:grid-cols-[200px_1fr]">
@@ -43,15 +48,15 @@ export default function Page() {
               {e.notes.map((n) => <p key={n} className="mt-1 text-sm text-muted">{n}</p>)}</div>
           </li>))}
       </ol>
-      <H2>Documentation & Organizations</H2>
+      <H2 num="03">Documentation & Organizations</H2>
       <ExperienceList items={experience} />
-      <H2>Tools & Technologies</H2>
-      <div className="grid gap-10 md:grid-cols-2">
+      <H2 num="04">Tools & Technologies</H2>
+      <div className="grid gap-6 md:grid-cols-2">
         {Object.entries(tools).map(([k, v]) => (
-          <section key={k}><h3 className="mb-3 text-xs uppercase tracking-widest text-muted">{k}</h3>
-            <ul className="flex flex-wrap gap-2">{v.map((x) => <li key={x} className="rounded-full border border-line px-3 py-1 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent">{x}</li>)}</ul></section>))}
+          <section key={k} className="rounded-lg border border-line/60 bg-bg2/20 p-6"><h3 className="mb-4 text-xs uppercase tracking-widest text-muted">{k}</h3>
+            <ul className="flex flex-wrap gap-2">{v.map((x) => <li key={x} className="rounded-full border border-line px-3 py-1 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent">{x}</li>)}</ul></section>))}
       </div>
-      <H2>Languages</H2>
+      <H2 num="05">Languages</H2>
       <ul className="space-y-2 text-muted">{languages.map((l) => <li key={l}>{l}</li>)}</ul>
     </Container>
   );

@@ -7,9 +7,10 @@ import Curtain from "@/components/ui/Curtain";
 export default function ProjectCard({ p, large = false }: { p: Project; large?: boolean }) {
   return (
     <article className={cn("group flex h-full flex-col rounded-lg border border-line/60 bg-bg2/20 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-bg2/50 hover:shadow-[0_20px_48px_-24px_rgb(var(--accent)/0.35)]", large && "lg:grid lg:grid-cols-5 lg:items-center lg:gap-10")}>
-      <Curtain className={cn("relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-sm bg-bg2", large && "lg:col-span-3")}>
+      <Curtain className={cn("relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-md bg-bg2 ring-1 ring-inset ring-white/10", large && "lg:col-span-3")}>
         <Image src={p.image} alt={`${p.name} preview`} fill unoptimized sizes={large ? "(min-width:1024px) 60vw, 100vw" : "(min-width:768px) 50vw, 100vw"}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        <span className="glass pointer-events-none absolute left-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-fg/90">{p.filter}</span>
       </Curtain>
       <div className={cn("flex min-w-0 flex-1 flex-col pt-5", large && "lg:col-span-2 lg:pt-0")}>
         <p className="text-xs uppercase tracking-[0.14em] text-muted">{p.category}</p>

@@ -56,9 +56,15 @@ export default function Home() {
             </div>
           </div>
           <div className="rise rise-2 mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-bg2">
-              {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:1024px) 33vw, 384px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
-                : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
+            <div className="rounded-lg border border-line/70 bg-bg2/40 p-2.5 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.45)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-bg2">
+                {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:1024px) 33vw, 384px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
+                  : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
+              </div>
+              <div className="mt-2.5 flex items-center justify-between px-1 text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span>{profile.location}</span>
+                <span>FILKOM UB</span>
+              </div>
             </div>
           </div>
         </Container>
@@ -88,10 +94,13 @@ export default function Home() {
         {[["01 — Technology", "/projects", "Building web and mobile applications, and thinking about how design shapes the experience of using them."], ["02 — Photography", "/photography", "Capturing events, concerts, landscapes, and candid moments — then shaping them in Lightroom and CapCut."]].map(([t, href, d]) => (
           <Reveal key={t}><Link href={href} className="group -mx-4 block h-full rounded-lg border-t border-line px-4 pb-6 pt-6 transition-all duration-300 hover:border-accent/70 hover:bg-bg2/45 hover:shadow-[0_18px_40px_-28px_rgb(var(--accent)/0.35)]"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
       </Container></section>
-      <section className="pt-12 md:pt-16"><Container className="text-center">
-        <h2 className="font-serif text-4xl md:text-6xl">Have something in mind?</h2>
-        <p className="mt-4 text-muted">Let&apos;s connect, collaborate, or simply share ideas.</p>
-        <div className="mt-8"><Button href="/contact">Get in Touch</Button></div>
+      <section className="pt-12 md:pt-16"><Container>
+        <div className="relative overflow-hidden rounded-2xl border border-line/70 bg-bg2/35 px-6 py-14 text-center md:px-12 md:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse 65% 70% at 50% 0%, rgb(var(--accent) / 0.14) 0%, transparent 72%)" }} />
+          <h2 className="font-serif text-4xl md:text-6xl">Have something in mind?</h2>
+          <p className="mx-auto mt-4 max-w-md text-muted">Let&apos;s connect, collaborate, or simply share ideas.</p>
+          <div className="mt-8"><Button href="/contact">Get in Touch</Button></div>
+        </div>
       </Container></section>
     </>
   );
