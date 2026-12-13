@@ -69,7 +69,7 @@ export const experience: ExperienceItem[] = [
     role: "Documentation Division",
     org: "CRAVIER 2023 Performing Arts, SMA Labschool Cibubur (Gambir Expo Kemayoran, Jakarta)",
     points: [
-      "Documented stage performances and event moments at Gambir Expo Kemayoran.",
+      "Documented stage performances and event moments at Gambir Expo Kemayoran for a performing arts festival attended by ~9,000 visitors.",
       "Organized and prepared photo coverage for post-event documentation.",
     ],
     photos: [
