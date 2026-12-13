@@ -31,22 +31,22 @@ export default function ExperienceList({ items }: { items: ExperienceItem[] }) {
                 </ul>
               )}
               {e.photos.length > 0 && (
-                <div className="mt-4 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className={e.photos.length === 1 ? "mt-4 max-w-[260px]" : "mt-4 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4"}>
                   {e.photos.slice(0, 4).map((p) => (
                     <button
                       key={p.src}
                       type="button"
                       onClick={() => setActive(p)}
                       aria-label={`Open ${p.alt}`}
-                      className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-line/60 bg-bg2"
+                      className="group relative block aspect-[4/3] w-full overflow-hidden rounded-sm border border-line/60 bg-bg2"
                     >
                       <Image
                         src={p.src}
                         alt={p.alt}
                         fill
                         loading="lazy"
-                        sizes="(min-width:640px) 160px, 45vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes={e.photos.length === 1 ? "260px" : "(min-width:640px) 160px, 45vw"}
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
                     </button>
                   ))}

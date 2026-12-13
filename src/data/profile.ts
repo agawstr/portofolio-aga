@@ -46,7 +46,9 @@ export const experience: ExperienceItem[] = [
       "Captured photo and video documentation throughout community service activities.",
       "Curated, edited, and archived visual assets for publication and documentation.",
     ],
-    photos: [],
+    photos: [
+      { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 — Documentation Division (PDD) team" },
+    ],
   },
   {
     id: "intriva-2025",
@@ -57,7 +59,9 @@ export const experience: ExperienceItem[] = [
       "Supported internal and external communication for the faculty orientation program.",
       "Assisted in sharing event information and coordinating inquiries with participants.",
     ],
-    photos: [],
+    photos: [
+      { src: "/images/experience/intriva-2025/01.jpg", alt: "INTRIVA 2025 Orientation Committee — Public Relations team" },
+    ],
   },
   {
     id: "cravier-2023",
@@ -68,7 +72,9 @@ export const experience: ExperienceItem[] = [
       "Documented stage performances and event moments at Gambir Expo Kemayoran.",
       "Organized and prepared photo coverage for post-event documentation.",
     ],
-    photos: [],
+    photos: [
+      { src: "/images/experience/cravier-2023/01.jpg", alt: "CRAVIER 2023 Performing Arts — Documentation Division team" },
+    ],
   },
   {
     id: "osis-smp",
@@ -79,7 +85,9 @@ export const experience: ExperienceItem[] = [
       "Documented student council programs and school activities.",
       "Managed and archived visual documentation for school events.",
     ],
-    photos: [],
+    photos: [
+      { src: "/images/experience/osis-smp/01.jpg", alt: "OSIS Dharmasatya Gardha Virendra — SMP Labschool Cibubur" },
+    ],
   },
 ];
 export const languages = ["Bahasa Indonesia — Native", "English — Advanced (TOEFL ITP 607, 2023)"];
