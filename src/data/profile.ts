@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Damar Tyaga Wistara", short: "DAMAR TYAGA WISTARA", tagline: "Building web apps in Malang, shooting stages and streets with a camera.",
+  name: "Damar Tyaga Wistara", short: "DAMAR TYAGA WISTARA", tagline: "Building web apps in Malang, shooting stages, cars, and sunsets.",
   label: "INFORMATICS · UNIVERSITAS BRAWIJAYA",
   intro: "Informatics Engineering student at Universitas Brawijaya. I build responsive web apps and UI/UX, and spend my weekends photographing concerts, cars, and coastal sunsets.",
   location: "Malang, East Java",

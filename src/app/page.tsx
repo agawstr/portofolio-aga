@@ -10,73 +10,89 @@ import { photos } from "@/data/photography";
 import { profile } from "@/data/profile";
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
-  const pool = photos.filter((p) => p.featured);
+  const pool = photos.filter((p) => p.featured && p.id !== "concert-concert-06.webp");
   const pick = (pool.length ? pool : photos).slice(0, 5);
   return (
     <>
-      <section className="relative overflow-hidden pb-16 pt-12 md:pb-24 md:pt-20 lg:pt-28">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <Image src="/images/photography/concert/concert-06.webp" alt="" fill priority unoptimized sizes="100vw" className="object-cover object-center opacity-20 dark:opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-bg/55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/65" />
-        </div>
-        <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8">
-            <p className="rise mb-6 font-mono text-xs uppercase tracking-[0.18em] text-muted">{profile.label}</p>
-            <h1 className="font-serif text-4xl leading-[1.1] sm:text-6xl lg:text-7xl xl:text-8xl">
-              {["I", "build", "web", "apps,"].map((w, i) => (
-                <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-                  <span className="word-rise" style={{ animationDelay: `${i * 55}ms` }}>{w}</span>
-                </span>
-              ))}
-              <br />
-              <span className="text-muted">
-                {["and", "shoot"].map((w, i) => (
+      <section className="relative overflow-hidden border-b border-line/60">
+        <div className="grid lg:min-h-[calc(100vh-4rem)] lg:grid-cols-12">
+          <div className="order-last flex flex-col justify-between px-6 py-12 sm:px-10 md:py-20 lg:order-first lg:col-span-7 lg:py-24 lg:pl-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))] lg:pr-12">
+            <div className="my-auto">
+              <p className="rise mb-6 font-mono text-xs uppercase tracking-[0.18em] text-muted">{profile.label}</p>
+              <h1 className="font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+                {["I", "build", "web", "apps,"].map((w, i) => (
                   <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-                    <span className="word-rise" style={{ animationDelay: `${220 + i * 55}ms` }}>{w}</span>
+                    <span className="word-rise" style={{ animationDelay: `${i * 55}ms` }}>{w}</span>
                   </span>
                 ))}
-                <span className="relative inline-block">
-                  {["stages,", "cars,", "and", "sunsets."].map((w, i) => (
-                    <span key={w} className={i < 3 ? "mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom" : "-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"}>
-                      <span className="word-rise text-accent italic" style={{ animationDelay: `${330 + i * 50}ms` }}>{w}</span>
+                <br />
+                <span className="text-muted">
+                  {["and", "shoot"].map((w, i) => (
+                    <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+                      <span className="word-rise" style={{ animationDelay: `${220 + i * 55}ms` }}>{w}</span>
                     </span>
                   ))}
-                  <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-accent">
-                    <path d="M 2 8 Q 150 1 298 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="draw-line" />
-                  </svg>
+                  <span className="relative inline-block">
+                    {["stages,", "cars,", "and", "sunsets."].map((w, i) => (
+                      <span key={w} className={i < 3 ? "mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom" : "-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"}>
+                        <span className="word-rise text-accent italic" style={{ animationDelay: `${330 + i * 50}ms` }}>{w}</span>
+                      </span>
+                    ))}
+                    <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-accent">
+                      <path d="M 2 8 Q 150 1 298 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="draw-line" />
+                    </svg>
+                  </span>
                 </span>
-              </span>
-            </h1>
-            <p className="rise rise-3 mt-6 max-w-xl leading-relaxed text-muted md:mt-8">{profile.intro}</p>
-            <div className="rise rise-4 mt-8 flex flex-wrap gap-3 md:mt-10">
-              <Button href="/projects">Explore My Projects</Button><Button href="/photography" variant="ghost">View Photography</Button>
-            </div>
-          </div>
-          <div className="rise rise-2 mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
-            <div className="relative rounded-t-[180px] rounded-b-xl border border-line/80 bg-bg2/70 p-3 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.45)]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[170px] rounded-b-lg bg-bg2">
-                {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:1024px) 33vw, 384px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
-                  : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
-              </div>
-              <div className="mt-3 flex items-center justify-between border-t border-dashed border-line/80 px-1 pt-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                <span>{profile.location}</span>
-                <span>FILKOM UB</span>
+              </h1>
+              <p className="rise rise-3 mt-6 max-w-xl leading-relaxed text-muted md:mt-8">{profile.intro}</p>
+              <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-6 md:mt-10">
+                <Button href="/projects">Explore My Projects</Button>
+                <Link href="/photography" className="group inline-flex select-none items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-accent">
+                  View Photography
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
               </div>
             </div>
+            <div className="rise rise-4 mt-12 flex items-center justify-between border-t border-line/60 pt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted lg:mt-16">
+              <span>{profile.location}</span>
+              <span>FILKOM UB</span>
+            </div>
           </div>
-        </Container>
+
+          <div className="order-first relative h-[48vh] min-h-[320px] w-full overflow-hidden bg-[#0b0a09] lg:order-last lg:col-span-5 lg:h-auto lg:min-h-full">
+            <Image
+              src="/images/photography/concert/concert-06.webp"
+              alt="Concert silhouette at The 6th Manoover in Semarang by Damar Tyaga Wistara"
+              fill
+              priority
+              unoptimized
+              sizes="(min-width:1024px) 42vw, 100vw"
+              className="object-cover object-center"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-4 sm:inset-6">
+              <span className="absolute left-0 top-0 h-3.5 w-3.5 border-l border-t border-white/75" />
+              <span className="absolute right-0 top-0 h-3.5 w-3.5 border-r border-t border-white/75" />
+              <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b border-l border-white/75" />
+              <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b border-r border-white/75" />
+            </span>
+            <p className="pointer-events-none absolute bottom-6 left-6 right-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 sm:bottom-8 sm:left-8 sm:right-8">
+              <span>FRAME 01</span>
+              <span className="truncate pl-4 text-right">The 6th Manoover · Semarang (2025)</span>
+            </p>
+          </div>
+        </div>
       </section>
-      <section className="relative border-y border-white/10 bg-[#0b0a09] py-16 text-[#ede8df] md:py-24"><Container>
+      <section className="relative border-b border-white/10 bg-[#0b0a09] py-16 text-[#ede8df] md:py-24"><Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
           <div>
             <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/60">
               <span aria-hidden="true" className="h-px w-5 bg-[#e5372e]" />
               Photography
             </p>
-            <h2 className="font-serif text-4xl leading-tight text-[#ede8df] md:text-5xl">Through the lens</h2>
+            <h2 className="font-serif text-4xl leading-tight text-[#ede8df] md:text-5xl">Through the Lens.</h2>
           </div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/50">01 / LENS · 7 categories · {photos.length} frames</p>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/50">01 / LENS · {photos.length} frames</p>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {pick.map((p, i) => (

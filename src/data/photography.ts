@@ -37,7 +37,7 @@ export const photos: Photo[] = [
   foto("event", "event-02.webp", 2000, 1842, false, "Aralie & Fritzy · JKT48 Event (Oct 2026)"),
   foto("event", "event-03.webp", 2000, 1758, false, "Aralie & Fritzy · JKT48 Event (Oct 2026)"),
   foto("event", "event-04.webp", 1333, 2000, false, "Fritzy · Jak-Japan Matsuri 2025, GBK Jakarta"),
-  foto("event", "event-05.webp", 2000, 1333, false, "Bersih Dusun · Desa Genengan, Blitar (2026)"),
+  foto("event", "event-05.webp", 2000, 1333, true, "Bersih Dusun · Desa Genengan, Blitar (2026)"),
   foto("event", "event-06.webp", 1333, 2000, false, "Bersih Dusun · Desa Genengan, Blitar (2026)"),
   foto("event", "event-07.webp", 2000, 1333, false, "Bersih Dusun · Desa Genengan, Blitar (2026)"),
   foto("automotive", "IMG_1379.webp", 1600, 2400, true, "GIIAS 2025 · ICE BSD City, Tangerang"),
