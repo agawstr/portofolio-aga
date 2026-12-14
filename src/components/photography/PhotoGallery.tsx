@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Columns3, LayoutGrid, X } from "lucide-react";
 import type { Photo } from "@/types";
 import { photoCategories } from "@/data/photography";
@@ -23,6 +23,7 @@ const distribute = (items: Photo[], cols: number) => {
 };
 
 export default function PhotoGallery({ photos }: { photos: Photo[] }) {
+  const reduce = useReducedMotion();
   const [cat, setCat] = useState<string>("all");
   const [view, setView] = useState<"masonry" | "sheet">("masonry");
   const [idx, setIdx] = useState<number | null>(null);
@@ -199,7 +200,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
             <button aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 sm:grid"><ChevronRight /></button>
             <motion.div
               key={cur.id}
-              initial={{ opacity: 0, filter: "brightness(0.45) contrast(1.12)", scale: 0.985 }}
+              initial={reduce ? false : { opacity: 0, filter: "brightness(0.45) contrast(1.12)", scale: 0.985 }}
               animate={{ opacity: 1, filter: "brightness(1) contrast(1)", scale: 1 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="relative flex-1 p-4 sm:p-6 md:p-12"

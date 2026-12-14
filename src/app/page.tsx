@@ -130,8 +130,9 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-2">
           <Reveal>
             <Link href="/projects" className="group relative flex h-full min-h-[240px] flex-col justify-between overflow-hidden rounded-sm border border-line/80 bg-bg2/80 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/70">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">~/projects · next.js · kotlin · fastapi</p>
-              <div className="mt-10">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(var(--fg)/0.09)_1px,transparent_1px)] [background-size:18px_18px] opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+              <p className="relative font-mono text-[11px] uppercase tracking-[0.16em] text-muted">~/projects · next.js · kotlin · fastapi</p>
+              <div className="relative mt-10">
                 <h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">
                   01 — Technology
                   <ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />

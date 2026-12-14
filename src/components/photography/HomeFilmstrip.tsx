@@ -123,7 +123,7 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
     <div
       onMouseEnter={() => { paused.current = true; }}
       onMouseLeave={() => { paused.current = false; }}
-      onTouchStart={() => { paused.current = true; }}
+      onTouchStart={() => { paused.current = true; interacted.current = true; }}
       onTouchEnd={() => { paused.current = false; }}
       onFocusCapture={() => { paused.current = true; }}
       onBlurCapture={() => { paused.current = false; }}
