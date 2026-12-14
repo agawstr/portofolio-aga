@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -8,6 +8,7 @@ import type { Photo } from "@/types";
 export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0 });
+  const paused = useRef(false);
   const [active, setActive] = useState(0);
 
   const syncIndex = () => {
@@ -26,6 +27,22 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
     const step = (firstCard?.offsetWidth ?? 480) + 16;
     el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    if (photos.length <= 1 || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (paused.current || drag.current.active) return;
+      const el = trackRef.current;
+      if (!el) return;
+      const firstCard = el.firstElementChild as HTMLElement | null;
+      const step = (firstCard?.offsetWidth ?? 480) + 16;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 24;
+      if (atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
+      else el.scrollBy({ left: step, behavior: "smooth" });
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [photos.length]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -48,7 +65,14 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
   };
 
   return (
-    <div>
+    <div
+      onMouseEnter={() => { paused.current = true; }}
+      onMouseLeave={() => { paused.current = false; }}
+      onTouchStart={() => { paused.current = true; }}
+      onTouchEnd={() => { paused.current = false; }}
+      onFocusCapture={() => { paused.current = true; }}
+      onBlurCapture={() => { paused.current = false; }}
+    >
       <div className="mb-5 flex items-center justify-between">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/60">
           <span className="text-[#ede8df]">{String(active + 1).padStart(2, "0")}</span>
