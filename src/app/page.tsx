@@ -79,7 +79,7 @@ export default function Home() {
                   priority
                   unoptimized
                   sizes="(min-width:1024px) 42vw, 100vw"
-                  className="object-cover object-center"
+                  className="object-cover object-[50%_35%] lg:object-center"
                 />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
                 <span aria-hidden="true" className="rise rise-3 pointer-events-none absolute inset-4 sm:inset-6">
@@ -166,9 +166,9 @@ export default function Home() {
       </Container></section>
       <section className="pt-12 md:pt-16"><Container>
         <div className="relative overflow-hidden rounded-sm border border-line/80 bg-bg2/65">
-          <div className="flex items-center justify-between border-b border-dashed border-line/80 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:px-10">
-            <span>ADMIT ONE · Nº 024</span>
-            <span>{profile.location}</span>
+          <div className="flex items-center justify-between gap-2 border-b border-dashed border-line/80 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:px-6 sm:text-[11px] sm:tracking-[0.2em] md:px-10">
+            <span className="whitespace-nowrap">ADMIT ONE · Nº 024</span>
+            <span className="whitespace-nowrap">{profile.location}</span>
           </div>
           <div className="relative px-6 py-14 text-center md:px-12 md:py-20">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse 65% 70% at 50% 0%, rgb(var(--accent) / 0.14) 0%, transparent 72%)" }} />

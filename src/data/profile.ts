@@ -52,7 +52,7 @@ export const experience: ExperienceItem[] = [
       href: "https://filkom.ub.ac.id/2026/08/05/monev-mmd-kelompok-29-filkom-ub-di-desa-genengan-kawal-edukasi-literasi-digital-ai-dan-aplikasi-aksara/",
     },
     photos: [
-      { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Documentation Division (PDD) team in Desa Genengan, Blitar" },
+      { src: "/images/experience/mmd-2026/01.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Documentation Division (PDD) team in Desa Genengan, Blitar", pos: "object-[50%_20%]" },
       { src: "/images/experience/mmd-2026/02.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Community service program in Desa Genengan, Blitar" },
       { src: "/images/experience/mmd-2026/03.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Coordination with Desa Genengan village officials" },
       { src: "/images/experience/mmd-2026/04.jpg", alt: "MMD FILKOM UB 2026 Group 29 — Digital & AI literacy session with elementary students in Desa Genengan", pos: "object-center" },

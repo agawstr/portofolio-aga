@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export default function ProjectCard({ p, large = false, index }: { p: Project; large?: boolean; index?: number }) {
   return (
     <article className={cn("group flex h-full flex-col rounded-sm border border-line/80 bg-bg2/80 p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_12px_32px_-20px_rgb(0_0_0/0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-bg2", large && "lg:grid lg:grid-cols-5 lg:items-center lg:gap-10")}>
-      <div className={cn("relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-sm bg-[#0e0c0b] ring-1 ring-inset ring-white/10", large && "lg:col-span-3")}>
+      <div className={cn("relative aspect-video w-full shrink-0 overflow-hidden rounded-sm bg-[#0e0c0b] ring-1 ring-inset ring-white/10", large && "lg:col-span-3")}>
         <Image src={p.image} alt={`${p.name} preview`} fill unoptimized sizes={large ? "(min-width:1024px) 60vw, 100vw" : "(min-width:768px) 50vw, 100vw"}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
       </div>

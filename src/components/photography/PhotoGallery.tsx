@@ -240,7 +240,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               <div className="min-w-0 text-center">
                 <p className="truncate font-serif text-lg sm:text-xl">{cur.title}{cur.year ? ` · ${cur.year}` : ""}</p>
                 <p className="mt-1 font-mono text-xs uppercase tracking-widest text-white/60">
-                  {cur.category} · {curOrient} · #{String((idx ?? 0) + 1).padStart(2, "0")}/{String(list.length).padStart(2, "0")}
+                  {cur.category.toUpperCase() === curOrient ? cur.category : `${cur.category} · ${curOrient}`} · #{String((idx ?? 0) + 1).padStart(2, "0")}/{String(list.length).padStart(2, "0")}
                 </p>
                 {cur.caption && <p className="mt-2 text-sm text-white/70">{cur.caption}</p>}
               </div>
