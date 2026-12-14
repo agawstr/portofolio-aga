@@ -35,11 +35,11 @@ export default function Image() {
           <div style={{ display: "flex", fontSize: 20, letterSpacing: 5, color: "#EDE8DF" }}>DAMAR TYAGA WISTARA</div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 78, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2 }}>
-          <div style={{ display: "flex" }}>Building digital experiences.</div>
-          <div style={{ display: "flex", gap: 18, color: "#A39C92" }}>
-            <span>Capturing</span>
-            <span style={{ color: "#E5372E", borderBottom: "4px solid #E5372E", paddingBottom: 4 }}>real moments.</span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 68, fontWeight: 700, lineHeight: 1.1, letterSpacing: -2 }}>
+          <div style={{ display: "flex" }}>I build web apps,</div>
+          <div style={{ display: "flex", gap: 16, color: "#A39C92" }}>
+            <span>and shoot</span>
+            <span style={{ color: "#E5372E", borderBottom: "4px solid #E5372E", paddingBottom: 4 }}>stages, cars &amp; sunsets.</span>
           </div>
         </div>
 

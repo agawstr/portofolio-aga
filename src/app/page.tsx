@@ -22,28 +22,24 @@ export default function Home() {
         </div>
         <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
-            <div className="rise mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line/80 bg-bg/75 px-3.5 py-1.5 backdrop-blur-md">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-65" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              <p className="font-mono text-[10px] font-medium leading-snug tracking-[0.14em] text-muted sm:text-[11px] sm:tracking-[0.16em]">{profile.label}</p>
-            </div>
+            <p className="rise mb-6 font-mono text-xs uppercase tracking-[0.18em] text-muted">{profile.label}</p>
             <h1 className="font-serif text-4xl leading-[1.1] sm:text-6xl lg:text-7xl xl:text-8xl">
-              {["Building", "digital", "experiences."].map((w, i) => (
+              {["I", "build", "web", "apps,"].map((w, i) => (
                 <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                   <span className="word-rise" style={{ animationDelay: `${i * 55}ms` }}>{w}</span>
                 </span>
               ))}
               <br />
               <span className="text-muted">
-                <span className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-                  <span className="word-rise" style={{ animationDelay: "180ms" }}>Capturing</span>
-                </span>
+                {["and", "shoot"].map((w, i) => (
+                  <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+                    <span className="word-rise" style={{ animationDelay: `${220 + i * 55}ms` }}>{w}</span>
+                  </span>
+                ))}
                 <span className="relative inline-block">
-                  {["real", "moments."].map((w, i) => (
-                    <span key={w} className={i === 0 ? "mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom" : "-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"}>
-                      <span className="word-rise text-accent italic" style={{ animationDelay: `${235 + i * 55}ms` }}>{w}</span>
+                  {["stages,", "cars,", "and", "sunsets."].map((w, i) => (
+                    <span key={w} className={i < 3 ? "mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom" : "-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"}>
+                      <span className="word-rise text-accent italic" style={{ animationDelay: `${330 + i * 50}ms` }}>{w}</span>
                     </span>
                   ))}
                   <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-accent">
@@ -129,8 +125,8 @@ export default function Home() {
           </div>
           <div className="relative px-6 py-14 text-center md:px-12 md:py-20">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse 65% 70% at 50% 0%, rgb(var(--accent) / 0.14) 0%, transparent 72%)" }} />
-            <h2 className="font-serif text-4xl md:text-6xl">Have something in mind?</h2>
-            <p className="mx-auto mt-4 max-w-md text-muted">Let&apos;s connect, collaborate, or simply share ideas.</p>
+            <h2 className="font-serif text-4xl md:text-6xl">Working on something interesting?</h2>
+            <p className="mx-auto mt-4 max-w-md text-muted">Send me an email or say hi — always open to talk web, UI/UX, or photography.</p>
             <div className="mt-8"><Button href="/contact">Get in Touch</Button></div>
           </div>
         </div>

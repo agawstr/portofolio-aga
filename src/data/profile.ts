@@ -1,7 +1,7 @@
 export const profile = {
-  name: "Damar Tyaga Wistara", short: "DAMAR TYAGA WISTARA", tagline: "Developer by curiosity, photographer by passion.",
-  label: "INFORMATICS ENGINEERING STUDENT · CREATIVE ENTHUSIAST",
-  intro: "Informatics Engineering student at Universitas Brawijaya, exploring web development, UI/UX, and photography.",
+  name: "Damar Tyaga Wistara", short: "DAMAR TYAGA WISTARA", tagline: "Building web apps in Malang, shooting stages and streets with a camera.",
+  label: "INFORMATICS · UNIVERSITAS BRAWIJAYA",
+  intro: "Informatics Engineering student at Universitas Brawijaya. I build responsive web apps and UI/UX, and spend my weekends photographing concerts, cars, and coastal sunsets.",
   location: "Malang, East Java",
   email: "damartyaga@student.ub.ac.id",
   instagram: "https://www.instagram.com/agawstr/",
