@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const newsreader = Newsreader({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 const title = "Damar Tyaga Wistara — Developer & Photographer";
-const description = "Personal portfolio of Damar Tyaga Wistara, an Informatics Engineering student exploring web development, UI/UX, and photography.";
+const description = "Portfolio of Damar Tyaga Wistara (Aga) — Informatics Engineering student at Universitas Brawijaya building web apps and shooting stages, cars, and sunsets.";
 export const metadata: Metadata = { metadataBase: new URL("https://damar-tyaga.vercel.app"), title, description, alternates: { canonical: "./" }, openGraph: { title, description, type: "website" }, twitter: { card: "summary_large_image", title, description } };
 const jsonLd = {
   "@context": "https://schema.org", "@type": "Person", name: profile.name, url: "https://damar-tyaga.vercel.app",

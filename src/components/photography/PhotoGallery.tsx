@@ -74,13 +74,17 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
         {cats.length > 2 ? (
           <div role="group" aria-label="Filter photos" className="flex flex-wrap gap-2">
-            {cats.map((c) => (
-              <button key={c} onClick={() => selectCat(c)} aria-pressed={cat === c}
-                className={cn("relative rounded-full border px-4 py-1.5 text-sm capitalize transition-colors duration-200 active:scale-95", cat === c ? "border-fg text-bg" : "glass text-muted hover:border-accent hover:text-fg")}>
-                {cat === c && <motion.span layoutId="photo-cat-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 -z-10 rounded-full bg-fg" />}
-                {c}
-              </button>
-            ))}
+            {cats.map((c) => {
+              const count = c === "all" ? photos.length : photos.filter((p) => p.category === c).length;
+              return (
+                <button key={c} onClick={() => selectCat(c)} aria-pressed={cat === c}
+                  className={cn("relative inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm capitalize transition-colors duration-200 active:scale-95", cat === c ? "border-fg text-bg" : "glass text-muted hover:border-accent hover:text-fg")}>
+                  {cat === c && <motion.span layoutId="photo-cat-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 -z-10 rounded-full bg-fg" />}
+                  <span>{c}</span>
+                  <span className={cn("font-mono text-[10px]", cat === c ? "text-bg/70" : "text-muted/70")}>{String(count).padStart(2, "0")}</span>
+                </button>
+              );
+            })}
           </div>
         ) : <div />}
         <div role="group" aria-label="Gallery view mode" className="glass inline-flex rounded-full p-1">
@@ -116,7 +120,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 aria-label={`Open ${p.title}`}
                 className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/40 p-2 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#0d0e14] p-2">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#0b0a09] p-2">
                   <Image src={p.src} alt={p.alt} fill unoptimized loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
                     className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]" />
                 </div>

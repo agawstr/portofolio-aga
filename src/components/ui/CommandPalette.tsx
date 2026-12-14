@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Copy, Moon, Search, Sun } from "lucide-react";
 import { nav } from "@/data/navigation";
 import { projects } from "@/data/projects";
+import { photoCategories, photos } from "@/data/photography";
 import { profile } from "@/data/profile";
 
 type Item = { id: string; group: string; label: string; hint?: string; run: () => void };
@@ -48,6 +49,9 @@ export default function CommandPalette() {
     const list: Item[] = [
       ...nav.map((n) => ({ id: `nav-${n.href}`, group: "Pages", label: n.label, hint: n.href, run: go(n.href) })),
       ...projects.map((p) => ({ id: `proj-${p.id}`, group: "Projects", label: p.name, hint: p.filter, run: go(`/projects/${p.id}`) })),
+      ...photoCategories
+        .filter((c) => photos.some((p) => p.category === c))
+        .map((c) => ({ id: `cat-${c}`, group: "Photography", label: `Photography: ${c[0].toUpperCase()}${c.slice(1)}`, hint: `${photos.filter((p) => p.category === c).length} frames`, run: go(`/photography?cat=${c}`) })),
       {
         id: "act-theme",
         group: "Actions",

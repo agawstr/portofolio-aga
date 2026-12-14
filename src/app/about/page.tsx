@@ -18,8 +18,8 @@ export default function Page() {
           <h1 className="font-serif text-5xl md:text-7xl">Hi, I&apos;m Damar.</h1>
           <p className="mt-4 text-sm text-muted">{profile.location}</p>
           <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted">
-            <p>I&apos;m Damar Tyaga Wistara, but you can call me Aga — an Informatics Engineering student who enjoys exploring technology, building applications, and understanding how design can give users a good experience.</p>
-            <p>Outside of application development, I also enjoy photography and visual documentation as a way to capture moments and tell stories.</p>
+            <p>I&apos;m Damar Tyaga Wistara, but you can call me Aga — an Informatics Engineering student at Universitas Brawijaya focused on building responsive web apps and thoughtful UI/UX.</p>
+            <p>Away from the keyboard, I shoot stages, events, cars, and landscapes, then grade and archive them in Lightroom and CapCut.</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/contact">Get in Touch</Button>
