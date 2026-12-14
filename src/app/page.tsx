@@ -113,7 +113,7 @@ export default function Home() {
           <span>03 / DISCIPLINES</span>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {[["01 — Technology", "/projects", "Building web and mobile applications, and thinking about how design shapes the experience of using them."], ["02 — Photography", "/photography", "Capturing events, concerts, landscapes, and candid moments — then shaping them in Lightroom and CapCut."]].map(([t, href, d]) => (
+          {[["01 — Technology", "/projects", "Building web and mobile apps, with a focus on clean interfaces and everyday usability."], ["02 — Photography", "/photography", "Concerts, events, cars, and sunsets, edited in Lightroom and CapCut."]].map(([t, href, d]) => (
             <Reveal key={t}><Link href={href} className="group block h-full rounded-2xl border border-line/80 bg-bg2/75 p-7 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-bg2 hover:shadow-[0_20px_48px_-24px_rgb(var(--accent)/0.3)]"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
         </div>
       </Container></section>

@@ -19,7 +19,7 @@ export default function Page() {
           <p className="mt-4 text-sm text-muted">{profile.location}</p>
           <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted">
             <p>I&apos;m Damar Tyaga Wistara, but you can call me Aga — an Informatics Engineering student at Universitas Brawijaya focused on building responsive web apps and thoughtful UI/UX.</p>
-            <p>Away from the keyboard, I shoot stages, events, cars, and landscapes, then grade and archive them in Lightroom and CapCut.</p>
+            <p>Photography has been with me since I was a kid. These days I mostly shoot concerts, events, and landscapes whenever I get the chance.</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/contact">Get in Touch</Button>
