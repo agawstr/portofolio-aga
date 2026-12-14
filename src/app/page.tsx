@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Container, SectionHeading, Button } from "@/components/ui/Primitives";
 import Reveal from "@/components/ui/Reveal";
 import Curtain from "@/components/ui/Curtain";
+import GuitarString from "@/components/ui/GuitarString";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { projects } from "@/data/projects";
 import { photos } from "@/data/photography";
@@ -123,6 +124,7 @@ export default function Home() {
         </div>
         <Link href="/projects" className="group mt-12 inline-flex items-center gap-2 text-sm transition-colors hover:text-accent">All projects <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>
+      <Container><GuitarString /></Container>
       <section className="py-12 md:py-16"><Container>
         <div className="mb-8 flex items-center justify-between border-b border-line/60 pb-3 text-xs uppercase tracking-[0.16em] text-muted">
           <span>Two disciplines</span>
@@ -136,7 +138,7 @@ export default function Home() {
       <section className="pt-12 md:pt-16"><Container>
         <div className="relative overflow-hidden rounded-2xl border border-line/80 bg-bg2/65">
           <div className="flex items-center justify-between border-b border-dashed border-line/80 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:px-10">
-            <span>ADMIT ONE · Nº 001</span>
+            <span>ADMIT ONE · Nº 024</span>
             <span>{profile.location}</span>
           </div>
           <div className="relative px-6 py-14 text-center md:px-12 md:py-20">

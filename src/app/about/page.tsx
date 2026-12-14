@@ -64,6 +64,11 @@ export default function Page() {
       </div>
       <H2 num="05">Languages</H2>
       <ul className="space-y-2 text-muted">{languages.map((l) => <li key={l}>{l}</li>)}</ul>
+      <H2 num="06">Off the Clock</H2>
+      <div className="max-w-2xl space-y-3 leading-relaxed text-muted">
+        <p>Away from code and cameras, I usually pick up a guitar—which is probably half the reason I enjoy shooting live bands and concert stages.</p>
+        <p>When I need a break from screens, I&apos;m usually on a basketball court. Number 24 is my favorite.</p>
+      </div>
     </Container>
   );
 }
