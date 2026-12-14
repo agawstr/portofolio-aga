@@ -29,8 +29,16 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   const [idx, setIdx] = useState<number | null>(null);
   const cats = catsFor(photos);
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("cat")?.toLowerCase();
-    if (p && cats.includes(p)) setCat(p);
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("cat")?.toLowerCase();
+    const activeCat = p && cats.includes(p) ? p : "all";
+    if (activeCat !== "all") setCat(activeCat);
+    const photoId = params.get("photo");
+    if (photoId) {
+      const targetList = activeCat === "all" ? photos : photos.filter((x) => x.category === activeCat);
+      const found = targetList.findIndex((x) => x.id === photoId);
+      if (found >= 0) setIdx(found);
+    }
   }, []);
   const selectCat = (c: string) => {
     setCat(c);

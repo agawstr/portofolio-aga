@@ -171,7 +171,7 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
           return (
             <Link
               key={`${p.id}-${i}`}
-              href="/photography"
+              href={`/photography?photo=${encodeURIComponent(p.id)}`}
               draggable={false}
               aria-hidden={isDuplicate || undefined}
               tabIndex={isDuplicate ? -1 : undefined}
