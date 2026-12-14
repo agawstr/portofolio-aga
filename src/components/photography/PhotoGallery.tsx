@@ -197,9 +197,16 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
             <button aria-label="Close" onClick={close} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><X size={20} /></button>
             <button aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 sm:grid"><ChevronLeft /></button>
             <button aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 sm:grid"><ChevronRight /></button>
-            <div className="relative flex-1 p-4 sm:p-6 md:p-12" onClick={(e) => e.stopPropagation()}>
-              <Image key={cur.id} src={cur.src} alt={cur.alt} fill unoptimized sizes="100vw" priority className="object-contain p-2 sm:p-6 md:p-14" />
-            </div>
+            <motion.div
+              key={cur.id}
+              initial={{ opacity: 0, filter: "brightness(0.45) contrast(1.12)", scale: 0.985 }}
+              animate={{ opacity: 1, filter: "brightness(1) contrast(1)", scale: 1 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex-1 p-4 sm:p-6 md:p-12"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image src={cur.src} alt={cur.alt} fill unoptimized sizes="100vw" priority className="object-contain p-2 sm:p-6 md:p-14" />
+            </motion.div>
             <div className="flex items-center justify-between gap-4 px-6 pb-6 sm:block sm:text-center" onClick={(e) => e.stopPropagation()}>
               <button aria-label="Previous photo" onClick={() => step(-1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20 sm:hidden"><ChevronLeft size={18} /></button>
               <div className="min-w-0 text-center">

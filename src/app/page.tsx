@@ -128,8 +128,39 @@ export default function Home() {
           <span>03 / DISCIPLINES</span>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {[["01 — Technology", "/projects", "Web apps, Android interfaces, and small tools built to be fast and straightforward to use."], ["02 — Photography", "/photography", "Concerts, events, cars, and sunsets, edited in Lightroom and CapCut."]].map(([t, href, d]) => (
-            <Reveal key={t}><Link href={href} className="group block h-full rounded-2xl border border-line/80 bg-bg2/75 p-7 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-bg2 hover:shadow-[0_20px_48px_-24px_rgb(var(--accent)/0.3)]"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
+          <Reveal>
+            <Link href="/projects" className="group relative flex h-full min-h-[240px] flex-col justify-between overflow-hidden rounded-sm border border-line/80 bg-bg2/80 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/70">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">~/projects · next.js · kotlin · fastapi</p>
+              <div className="mt-10">
+                <h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">
+                  01 — Technology
+                  <ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                </h3>
+                <p className="mt-3 max-w-md text-muted">Web apps, Android interfaces, and small tools built to be fast and straightforward to use.</p>
+              </div>
+            </Link>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Link href="/photography" className="group relative flex h-full min-h-[240px] flex-col justify-between overflow-hidden rounded-sm border border-line/80 bg-[#0b0a09] p-7 text-[#ede8df] transition-all duration-300 hover:-translate-y-1 hover:border-accent/70">
+              <Image
+                src="/images/photography/event/event-05.webp"
+                alt=""
+                fill
+                unoptimized
+                sizes="(min-width:768px) 50vw, 100vw"
+                className="pointer-events-none object-cover object-center opacity-30 transition-all duration-700 group-hover:scale-[1.04] group-hover:opacity-45"
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30" />
+              <p className="relative font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">archive · {photos.length} frames · lightroom</p>
+              <div className="relative mt-10">
+                <h3 className="flex items-center justify-between gap-4 font-serif text-3xl text-[#ede8df] transition-colors group-hover:text-[#e5372e]">
+                  02 — Photography
+                  <ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                </h3>
+                <p className="mt-3 max-w-md text-white/75">Concerts, events, cars, and sunsets, edited in Lightroom and CapCut.</p>
+              </div>
+            </Link>
+          </Reveal>
         </div>
       </Container></section>
       <section className="pt-12 md:pt-16"><Container>

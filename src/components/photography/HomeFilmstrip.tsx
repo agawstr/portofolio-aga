@@ -11,6 +11,7 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0 });
   const paused = useRef(false);
+  const interacted = useRef(false);
   const settleTimer = useRef<number | null>(null);
   const [rawIdx, setRawIdx] = useState(n);
 
@@ -76,12 +77,12 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
     centerCard(next, "smooth");
   }, [n, items.length, rawIdx, centerCard]);
 
-  // Gentle auto-advance, pauses on hover/touch/drag/focus
+  // Gentle auto-advance; stops permanently after first user interaction
   useEffect(() => {
     if (n <= 1 || typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      if (paused.current || drag.current.active) return;
+      if (paused.current || interacted.current || drag.current.active) return;
       stepBy(1);
     }, 3400);
     return () => window.clearInterval(id);
@@ -105,7 +106,10 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
     const el = trackRef.current;
     if (!el) return;
     const dx = e.clientX - drag.current.startX;
-    if (Math.abs(dx) > 6) drag.current.moved = true;
+    if (Math.abs(dx) > 6) {
+      drag.current.moved = true;
+      interacted.current = true;
+    }
     el.scrollLeft = drag.current.startScroll - dx;
   };
 
@@ -134,17 +138,17 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => stepBy(-1)}
+            onClick={() => { interacted.current = true; stepBy(-1); }}
             aria-label="Previous photo"
-            className="grid h-9 w-9 select-none place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[#e5372e] hover:text-white"
+            className="grid h-9 w-9 select-none place-items-center rounded-sm border border-white/15 text-white/80 transition-colors hover:border-[#e5372e] hover:text-white"
           >
             <ArrowLeft size={16} />
           </button>
           <button
             type="button"
-            onClick={() => stepBy(1)}
+            onClick={() => { interacted.current = true; stepBy(1); }}
             aria-label="Next photo"
-            className="grid h-9 w-9 select-none place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[#e5372e] hover:text-white"
+            className="grid h-9 w-9 select-none place-items-center rounded-sm border border-white/15 text-white/80 transition-colors hover:border-[#e5372e] hover:text-white"
           >
             <ArrowRight size={16} />
           </button>
@@ -162,12 +166,15 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
       >
         {items.map((p, i) => {
           const isCenter = i === rawIdx;
+          const isDuplicate = i < n || i >= 2 * n;
           const num = ((i % n) + n) % n;
           return (
             <Link
               key={`${p.id}-${i}`}
               href="/photography"
               draggable={false}
+              aria-hidden={isDuplicate || undefined}
+              tabIndex={isDuplicate ? -1 : undefined}
               onClick={(e) => {
                 if (drag.current.moved) {
                   e.preventDefault();
@@ -176,6 +183,7 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
                 }
                 if (!isCenter) {
                   e.preventDefault();
+                  interacted.current = true;
                   centerCard(i, "smooth");
                 }
               }}
