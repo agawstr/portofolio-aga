@@ -131,7 +131,7 @@ export default function Home() {
           <span>03 / DISCIPLINES</span>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {[["01 — Technology", "/projects", "Building web and mobile apps, with a focus on clean interfaces and everyday usability."], ["02 — Photography", "/photography", "Concerts, events, cars, and sunsets, edited in Lightroom and CapCut."]].map(([t, href, d]) => (
+          {[["01 — Technology", "/projects", "Web apps, Android interfaces, and small tools built to be fast and straightforward to use."], ["02 — Photography", "/photography", "Concerts, events, cars, and sunsets, edited in Lightroom and CapCut."]].map(([t, href, d]) => (
             <Reveal key={t}><Link href={href} className="group block h-full rounded-2xl border border-line/80 bg-bg2/75 p-7 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-bg2 hover:shadow-[0_20px_48px_-24px_rgb(var(--accent)/0.3)]"><h3 className="flex items-center justify-between gap-4 font-serif text-3xl transition-colors group-hover:text-accent">{t}<ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></h3><p className="mt-3 max-w-md text-muted">{d}</p></Link></Reveal>))}
         </div>
       </Container></section>
@@ -143,8 +143,8 @@ export default function Home() {
           </div>
           <div className="relative px-6 py-14 text-center md:px-12 md:py-20">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse 65% 70% at 50% 0%, rgb(var(--accent) / 0.14) 0%, transparent 72%)" }} />
-            <h2 className="font-serif text-4xl md:text-6xl">Working on something interesting?</h2>
-            <p className="mx-auto mt-4 max-w-md text-muted">Send me an email or say hi — always open to talk web, UI/UX, or photography.</p>
+            <h2 className="font-serif text-4xl md:text-6xl">Let&apos;s work together.</h2>
+            <p className="mx-auto mt-4 max-w-md text-muted">Open to internships, web &amp; UI/UX collaborations, or event photography.</p>
             <div className="mt-8"><Button href="/contact">Get in Touch</Button></div>
           </div>
         </div>

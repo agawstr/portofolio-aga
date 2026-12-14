@@ -1,7 +1,7 @@
 export const profile = {
   name: "Damar Tyaga Wistara", short: "DAMAR TYAGA WISTARA", tagline: "Building web apps in Malang, shooting stages, cars, and sunsets.",
-  label: "INFORMATICS · UNIVERSITAS BRAWIJAYA",
-  intro: "Informatics Engineering student at Universitas Brawijaya. I build responsive web apps and UI/UX, and spend my weekends photographing concerts, cars, and coastal sunsets.",
+  label: "MALANG · DEVELOPER & PHOTOGRAPHER",
+  intro: "Informatics Engineering student at Universitas Brawijaya. I build web apps and UI/UX, and spend my weekends photographing concerts, cars, and coastal sunsets.",
   location: "Malang, East Java",
   email: "damartyaga@student.ub.ac.id",
   instagram: "https://www.instagram.com/agawstr/",
@@ -16,8 +16,8 @@ export const tools = {
   "Design & Editing": ["Figma", "Adobe Lightroom", "CapCut"],
 };
 export const interests = {
-  Technology: ["Web Development", "Frontend Development", "UI/UX Design & Accessibility", "Application Development", "Exploring New Technologies"],
-  "Visual Storytelling": ["Event & Concert Photography", "Landscape Photography", "Automotive Photography", "Candid Photography", "Photo & Video Editing"],
+  Technology: ["Frontend & Web Development", "UI/UX & Accessibility", "Mobile Apps (Android)", "AI & MLOps Pipelines"],
+  "Photography & Editing": ["Concert & Event Coverage", "Coastal Landscapes", "Automotive", "Candid Portraits", "Lightroom & CapCut"],
 };
 export const education = [
   { school: "Universitas Brawijaya", detail: "B.Sc. Informatics Engineering, Faculty of Computer Science (FILKOM)", period: "Aug 2024 – Present",
