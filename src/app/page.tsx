@@ -16,7 +16,7 @@ export default function Home() {
     <>
       <section className="relative overflow-hidden pb-16 pt-12 md:pb-24 md:pt-20 lg:pt-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <Image src="/images/photography/landscape/landscape-03.webp" alt="" fill priority unoptimized sizes="100vw" className="object-cover object-center opacity-25 dark:opacity-35" />
+          <Image src="/images/photography/concert/concert-06.webp" alt="" fill priority unoptimized sizes="100vw" className="object-cover object-center opacity-20 dark:opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-bg/55" />
           <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/65" />
         </div>
@@ -75,7 +75,7 @@ export default function Home() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
           <div>
             <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/60">
-              <span aria-hidden="true" className="h-px w-5 bg-[#eb6b34]" />
+              <span aria-hidden="true" className="h-px w-5 bg-[#e5372e]" />
               Photography
             </p>
             <h2 className="font-serif text-4xl leading-tight text-[#ede8df] md:text-5xl">Through the lens</h2>
@@ -99,7 +99,7 @@ export default function Home() {
             </Curtain>
           ))}
         </div>
-        <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-[#eb6b34]">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+        <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-[#e5372e]">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>
       <section className="py-14 md:py-20"><Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-line/60 pb-6 md:mb-14">
