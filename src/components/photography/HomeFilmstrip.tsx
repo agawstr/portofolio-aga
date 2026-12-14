@@ -40,7 +40,7 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
       const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 24;
       if (atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
       else el.scrollBy({ left: step, behavior: "smooth" });
-    }, 4200);
+    }, 2200);
     return () => window.clearInterval(id);
   }, [photos.length]);
 
