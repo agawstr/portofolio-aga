@@ -12,7 +12,8 @@ import { profile } from "@/data/profile";
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
   const pool = photos.filter((p) => p.featured && p.id !== "concert-concert-06.webp");
-  const pick = (pool.length ? pool : photos).slice(0, 5);
+  const sorted = [...pool].sort((a, b) => (a.id === "landscape-landscape-03.webp" ? -1 : b.id === "landscape-landscape-03.webp" ? 1 : 0));
+  const pick = (sorted.length ? sorted : photos).slice(0, 5);
   return (
     <>
       <section className="relative overflow-hidden border-b border-line/60">
@@ -56,10 +57,14 @@ export default function Home() {
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
+              <p className="rise rise-4 mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Open to internships
+              </p>
             </div>
-            <div className="rise rise-4 mt-8 flex items-center justify-between border-t border-line/60 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted lg:mt-8">
+            <div className="rise rise-4 mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line/60 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted lg:mt-8">
+              <span>GPA 3.73 · TOEFL ITP 607 · {projects.length} projects</span>
               <span>{profile.location}</span>
-              <span>FILKOM UB</span>
             </div>
           </div>
 
