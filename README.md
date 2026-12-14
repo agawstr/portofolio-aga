@@ -18,7 +18,7 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run start    # serve the production build
 ```
-Requires Node.js 18.18 or newer. The `Newsreader` display serif and `Inter` fallback font are fetched from Google Fonts at build time, so an internet connection is needed.
+Requires Node.js 18.18 or newer. `Newsreader`, `Inter`, and `JetBrains Mono` are fetched from Google Fonts at build time, so an internet connection is needed.
 
 ## Customizing Content
 - Personal info, email, Instagram, portrait: `src/data/profile.ts`
