@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div aria-hidden="true" className="arch-grid pointer-events-none fixed inset-y-0 left-1/2 -z-20 hidden w-full max-w-page -translate-x-1/2 lg:block" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-bg">Skip to content</a>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <ScrollProgress /><Navbar /><main id="content" className="flex-1">{children}</main><Footer /><BackToTop />
         </ThemeProvider>
       </body>
