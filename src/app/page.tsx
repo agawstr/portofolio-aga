@@ -5,6 +5,7 @@ import { Container, SectionHeading, Button } from "@/components/ui/Primitives";
 import Reveal from "@/components/ui/Reveal";
 import Curtain from "@/components/ui/Curtain";
 import GuitarString from "@/components/ui/GuitarString";
+import HomeFilmstrip from "@/components/photography/HomeFilmstrip";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { projects } from "@/data/projects";
 import { photos } from "@/data/photography";
@@ -107,23 +108,7 @@ export default function Home() {
           </div>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/50">01 / LENS · {photos.length} frames</p>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {pick.map((p, i) => (
-            <Curtain key={p.id} delay={i * 0.06} className={i === 0 ? "col-span-2 row-span-2 aspect-[4/3]" + (pick.length > 1 ? " md:aspect-auto" : "") : "aspect-[4/3]"}>
-              <Link href="/photography" aria-label={`Open photography gallery — ${p.title}`} className="group relative block h-full w-full overflow-hidden rounded-md bg-white/5 ring-1 ring-inset ring-white/10">
-                <Image src={p.src} alt={p.alt} fill unoptimized={p.src.endsWith(".svg")} sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
-                  className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${p.category === "portrait" ? "object-[50%_20%]" : "object-center"}`} />
-                <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-white/80" />
-                  <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-white/80" />
-                  <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-white/80" />
-                  <span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-white/80" />
-                  <span className="absolute left-2 top-1.5 text-[10px] tracking-[0.18em] text-white/80">#{String(i + 1).padStart(2, "0")}</span>
-                </span>
-              </Link>
-            </Curtain>
-          ))}
-        </div>
+        <HomeFilmstrip photos={pick} />
         <Link href="/photography" className="group mt-8 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-[#e5372e]">Explore Photography <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
       </Container></section>
       <section className="py-14 md:py-20"><Container>
