@@ -120,7 +120,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                   <Image src={p.src} alt={p.alt} fill unoptimized loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
                     className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]" />
                 </div>
-                <div className="mt-2 flex items-center justify-between px-0.5 text-[10px] uppercase tracking-[0.16em] text-muted">
+                <div className="mt-2 flex items-center justify-between px-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                   <span>#{String(i + 1).padStart(2, "0")}</span>
                   <span className="truncate">{p.category}</span>
                 </div>
@@ -187,7 +187,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
           <motion.div ref={dialog} role="dialog" aria-modal="true" aria-label={cur.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex flex-col bg-black text-white" onClick={close}
             onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 50) step(d > 0 ? -1 : 1); }}>
-            <span className="pointer-events-none absolute left-5 top-6 z-10 text-xs tracking-[0.2em] text-white/60">
+            <span className="pointer-events-none absolute left-5 top-6 z-10 font-mono text-xs tracking-[0.2em] text-white/60">
               {String((idx ?? 0) + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
             </span>
             <button aria-label="Close" onClick={close} className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20"><X size={20} /></button>
@@ -200,7 +200,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               <button aria-label="Previous photo" onClick={() => step(-1)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20 sm:hidden"><ChevronLeft size={18} /></button>
               <div className="min-w-0 text-center">
                 <p className="truncate font-serif text-lg sm:text-xl">{cur.title}{cur.year ? ` · ${cur.year}` : ""}</p>
-                <p className="mt-1 text-xs uppercase tracking-widest text-white/60">
+                <p className="mt-1 font-mono text-xs uppercase tracking-widest text-white/60">
                   {cur.category} · {curOrient} · #{String((idx ?? 0) + 1).padStart(2, "0")}/{String(list.length).padStart(2, "0")}
                 </p>
                 {cur.caption && <p className="mt-2 text-sm text-white/70">{cur.caption}</p>}

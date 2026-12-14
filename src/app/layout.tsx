@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -9,6 +9,7 @@ import { profile } from "@/data/profile";
 import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const newsreader = Newsreader({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 const title = "Damar Tyaga Wistara — Developer & Photographer";
 const description = "Personal portfolio of Damar Tyaga Wistara, an Informatics Engineering student exploring web development, UI/UX, and photography.";
 export const metadata: Metadata = { metadataBase: new URL("https://damar-tyaga.vercel.app"), title, description, alternates: { canonical: "./" }, openGraph: { title, description, type: "website" }, twitter: { card: "summary_large_image", title, description } };
@@ -19,7 +20,7 @@ const jsonLd = {
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${newsreader.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${newsreader.variable} ${mono.variable}`}>
       <body id="top" className="relative flex min-h-screen flex-col">
         <div aria-hidden="true" className="arch-grid pointer-events-none fixed inset-y-0 left-1/2 -z-20 hidden w-full max-w-page -translate-x-1/2 lg:block" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

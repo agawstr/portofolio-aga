@@ -60,32 +60,24 @@ export default function Home() {
                 {profile.portrait ? <Image src={profile.portrait} alt={profile.name} fill priority sizes="(min-width:1024px) 33vw, 384px" className="object-cover [@media(hover:hover)]:grayscale [@media(hover:hover)]:transition-[filter] [@media(hover:hover)]:duration-500 [@media(hover:hover)]:hover:grayscale-0" />
                   : <div className="grid h-full place-items-center p-6 text-center text-xs tracking-widest text-muted">PORTRAIT PLACEHOLDER<br />set profile.portrait</div>}
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-dashed border-line/80 px-1 pt-2.5 text-[10px] uppercase tracking-[0.16em] text-muted">
+              <div className="mt-3 flex items-center justify-between border-t border-dashed border-line/80 px-1 pt-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                 <span>{profile.location}</span>
                 <span>FILKOM UB</span>
               </div>
             </div>
           </div>
         </Container>
-        <Container className="mt-14 md:mt-20">
-          <div className="grid grid-cols-2 border-y border-line/70 text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[11px] sm:tracking-[0.16em] md:grid-cols-4">
-            <div className="border-b border-r border-dashed border-line/70 px-3 py-3.5 md:border-b-0">FILKOM · UB</div>
-            <div className="border-b border-dashed border-line/70 px-3 py-3.5 md:border-b-0 md:border-r">Web &amp; UI/UX</div>
-            <div className="border-r border-dashed border-line/70 px-3 py-3.5">Photo · {photos.length}&nbsp;Frames</div>
-            <div className="px-3 py-3.5">{profile.location}</div>
-          </div>
-        </Container>
       </section>
       <section className="relative border-y border-white/10 bg-[#0d0e14] py-16 text-[#eeeff5] md:py-24"><Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
           <div>
-            <p className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-white/60">
+            <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/60">
               <span aria-hidden="true" className="h-px w-5 bg-[#9ea2f2]" />
               Photography
             </p>
             <h2 className="font-serif text-4xl leading-tight text-[#eeeff5] md:text-5xl">Through the lens</h2>
           </div>
-          <p className="text-xs uppercase tracking-[0.16em] text-white/50">01 / LENS · 7 categories · {photos.length} frames</p>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/50">01 / LENS · 7 categories · {photos.length} frames</p>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {pick.map((p, i) => (
