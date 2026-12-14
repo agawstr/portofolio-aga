@@ -34,11 +34,11 @@ export default async function ProjectPage({ params }: Props) {
       </dl>
       <p className="mt-8 max-w-2xl leading-relaxed text-muted">{p.description}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm text-bg transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent">Live Demo <ArrowUpRight size={16} /></a>}
-        {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"><Github size={16} /> GitHub</a>}
+        {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-fg px-6 py-3 text-sm text-bg transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent">Live Demo <ArrowUpRight size={16} /></a>}
+        {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm border border-line px-6 py-3 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"><Github size={16} /> GitHub</a>}
       </div>
-      <div className="mt-12 rounded-2xl border border-line/80 bg-[#0b0a09] p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_32px_80px_-32px_rgb(0_0_0/0.6)] sm:p-3">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#0e0c0b]">
+      <div className="mt-12 rounded-sm border border-line/80 bg-[#0b0a09] p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_32px_80px_-32px_rgb(0_0_0/0.6)] sm:p-3">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-[#0e0c0b]">
           <Image src={p.image} alt={`${p.name} preview`} fill priority unoptimized sizes="(min-width:1280px) 1200px, 100vw" className="object-contain" />
         </div>
       </div>

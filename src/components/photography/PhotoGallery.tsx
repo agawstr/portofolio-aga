@@ -52,6 +52,10 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
     if (photoId) url.searchParams.set("photo", photoId); else url.searchParams.delete("photo");
     window.history.replaceState(null, "", url.toString());
   }, []);
+  const openPhoto = useCallback((i: number) => {
+    setIdx(i);
+    syncPhotoUrl(list[i]?.id ?? null);
+  }, [list, syncPhotoUrl]);
   const close = useCallback(() => {
     setIdx(null);
     syncPhotoUrl(null);
@@ -140,7 +144,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 initial={{ opacity: 0, y: 14, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.35, delay: Math.min(i * 0.025, 0.3), ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setIdx(i)}
+                onClick={() => openPhoto(i)}
                 aria-label={`Open ${p.title}`}
                 className="group flex flex-col overflow-hidden rounded-sm border border-line/60 bg-bg2/40 p-2 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
               >
@@ -170,7 +174,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: Math.min(i * 0.03, 0.3), ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setIdx(i)}
+                onClick={() => openPhoto(i)}
                 aria-label={`Open ${p.title}`}
                 className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left [break-inside:avoid]"
               >
@@ -190,7 +194,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: Math.min(i * 0.028, 0.35), ease: [0.22, 1, 0.36, 1] }}
-                    onClick={() => setIdx(i)}
+                    onClick={() => openPhoto(i)}
                     aria-label={`Open ${p.title}`}
                     className="group relative block w-full overflow-hidden rounded-sm bg-bg2 text-left"
                   >
