@@ -18,7 +18,7 @@ export default function Page() {
           <h1 className="font-serif text-5xl md:text-7xl">Hi, I&apos;m Damar.</h1>
           <p className="mt-4 text-sm text-muted">{profile.location}</p>
           <div className="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted">
-            <p>I&apos;m Damar Tyaga Wistara, but you can call me Aga — an Informatics Engineering student at Universitas Brawijaya focused on building responsive web apps and thoughtful UI/UX.</p>
+            <p>I&apos;m Damar Tyaga Wistara, but you can call me Aga. Originally from Cibubur, now an Informatics Engineering student at Universitas Brawijaya in Malang, focused on building responsive web apps and clean UI/UX.</p>
             <p>Photography has been with me since I was a kid. These days I mostly shoot concerts, events, and landscapes whenever I get the chance.</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
