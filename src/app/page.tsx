@@ -33,14 +33,17 @@ export default function Home() {
                       <span className="word-rise" style={{ animationDelay: `${220 + i * 55}ms` }}>{w}</span>
                     </span>
                   ))}
+                  {["stages,", "cars,", "and"].map((w, i) => (
+                    <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+                      <span className="word-rise text-accent italic" style={{ animationDelay: `${330 + i * 50}ms` }}>{w}</span>
+                    </span>
+                  ))}
                   <span className="relative inline-block">
-                    {["stages,", "cars,", "and", "sunsets."].map((w, i) => (
-                      <span key={w} className={i < 3 ? "mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom" : "-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"}>
-                        <span className="word-rise text-accent italic" style={{ animationDelay: `${330 + i * 50}ms` }}>{w}</span>
-                      </span>
-                    ))}
-                    <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-accent">
-                      <path d="M 2 8 Q 150 1 298 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="draw-line" />
+                    <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+                      <span className="word-rise text-accent italic" style={{ animationDelay: "480ms" }}>sunsets.</span>
+                    </span>
+                    <svg aria-hidden="true" viewBox="0 0 140 12" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-accent">
+                      <path d="M 2 8 Q 70 1 138 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="draw-line" />
                     </svg>
                   </span>
                 </span>
@@ -61,26 +64,30 @@ export default function Home() {
           </div>
 
           <div className="order-first relative h-[40vh] min-h-[280px] w-full overflow-hidden bg-[#0b0a09] lg:order-last lg:col-span-5 lg:h-full lg:min-h-0">
-            <Image
-              src="/images/photography/concert/concert-06.webp"
-              alt="Concert silhouette at The 6th Manoover in Semarang by Damar Tyaga Wistara"
-              fill
-              priority
-              unoptimized
-              sizes="(min-width:1024px) 42vw, 100vw"
-              className="object-cover object-center"
-            />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-4 sm:inset-6">
-              <span className="absolute left-0 top-0 h-3.5 w-3.5 border-l border-t border-white/75" />
-              <span className="absolute right-0 top-0 h-3.5 w-3.5 border-r border-t border-white/75" />
-              <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b border-l border-white/75" />
-              <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b border-r border-white/75" />
-            </span>
-            <p className="pointer-events-none absolute bottom-6 left-7 right-7 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 sm:bottom-8 sm:left-9 sm:right-9 sm:tracking-[0.18em]">
-              <span className="shrink-0 whitespace-nowrap">FRAME 01</span>
-              <span className="truncate text-right">The 6th Manoover · Semarang (2025)</span>
-            </p>
+            <Curtain delay={0.08} className="h-full w-full">
+              <div className="relative h-full w-full">
+                <Image
+                  src="/images/photography/concert/concert-06.webp"
+                  alt="Concert silhouette at The 6th Manoover in Semarang by Damar Tyaga Wistara"
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(min-width:1024px) 42vw, 100vw"
+                  className="object-cover object-center"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
+                <span aria-hidden="true" className="rise rise-3 pointer-events-none absolute inset-4 sm:inset-6">
+                  <span className="absolute left-0 top-0 h-3.5 w-3.5 border-l border-t border-white/75" />
+                  <span className="absolute right-0 top-0 h-3.5 w-3.5 border-r border-t border-white/75" />
+                  <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b border-l border-white/75" />
+                  <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b border-r border-white/75" />
+                </span>
+                <p className="rise rise-4 pointer-events-none absolute bottom-6 left-7 right-7 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 sm:bottom-8 sm:left-9 sm:right-9 sm:tracking-[0.18em]">
+                  <span className="shrink-0 whitespace-nowrap">FRAME 01</span>
+                  <span className="truncate text-right">The 6th Manoover · Semarang (2025)</span>
+                </p>
+              </div>
+            </Curtain>
           </div>
         </div>
       </section>
@@ -143,7 +150,7 @@ export default function Home() {
           </div>
           <div className="relative px-6 py-14 text-center md:px-12 md:py-20">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse 65% 70% at 50% 0%, rgb(var(--accent) / 0.14) 0%, transparent 72%)" }} />
-            <h2 className="font-serif text-4xl md:text-6xl">Let&apos;s work together.</h2>
+            <h2 className="font-serif text-4xl md:text-6xl">Got a show to shoot or a site to build?</h2>
             <p className="mx-auto mt-4 max-w-md text-muted">Open to internships, web &amp; UI/UX collaborations, or event photography.</p>
             <div className="mt-8"><Button href="/contact">Get in Touch</Button></div>
           </div>
