@@ -47,8 +47,23 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
     window.history.replaceState(null, "", url.toString());
   };
   const list = cat === "all" ? photos : photos.filter((p) => p.category === cat);
-  const close = useCallback(() => setIdx(null), []);
-  const step = useCallback((d: number) => setIdx((i) => (i === null ? i : (i + d + list.length) % list.length)), [list.length]);
+  const syncPhotoUrl = useCallback((photoId: string | null) => {
+    const url = new URL(window.location.href);
+    if (photoId) url.searchParams.set("photo", photoId); else url.searchParams.delete("photo");
+    window.history.replaceState(null, "", url.toString());
+  }, []);
+  const close = useCallback(() => {
+    setIdx(null);
+    syncPhotoUrl(null);
+  }, [syncPhotoUrl]);
+  const step = useCallback((d: number) => {
+    setIdx((i) => {
+      if (i === null) return i;
+      const next = (i + d + list.length) % list.length;
+      syncPhotoUrl(list[next]?.id ?? null);
+      return next;
+    });
+  }, [list, syncPhotoUrl]);
   useEffect(() => {
     if (idx === null) return;
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); };

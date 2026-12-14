@@ -137,7 +137,7 @@ export default function Home() {
                   01 — Technology
                   <ArrowRight size={20} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                 </h3>
-                <p className="mt-3 max-w-md text-muted">Web apps, Android interfaces, and small tools built to be fast and straightforward to use.</p>
+                <p className="mt-3 max-w-md text-muted">CampusBest, BacaKita, and a few small tools I built because I needed them.</p>
               </div>
             </Link>
           </Reveal>
@@ -165,7 +165,7 @@ export default function Home() {
         </div>
       </Container></section>
       <section className="pt-12 md:pt-16"><Container>
-        <div className="relative overflow-hidden rounded-2xl border border-line/80 bg-bg2/65">
+        <div className="relative overflow-hidden rounded-sm border border-line/80 bg-bg2/65">
           <div className="flex items-center justify-between border-b border-dashed border-line/80 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:px-10">
             <span>ADMIT ONE · Nº 024</span>
             <span>{profile.location}</span>
