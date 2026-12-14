@@ -11,21 +11,45 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
   const paused = useRef(false);
   const [active, setActive] = useState(0);
 
-  const syncIndex = () => {
+  const getMetrics = () => {
     const el = trackRef.current;
-    if (!el || !photos.length) return;
+    if (!el) return null;
     const firstCard = el.firstElementChild as HTMLElement | null;
     const step = (firstCard?.offsetWidth ?? 480) + 16;
-    const idx = Math.round(el.scrollLeft / step);
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    return { el, step, maxScroll };
+  };
+
+  const syncIndex = () => {
+    const m = getMetrics();
+    if (!m || !photos.length) return;
+    if (m.maxScroll > 0 && m.el.scrollLeft >= m.maxScroll - 12) {
+      setActive(photos.length - 1);
+      return;
+    }
+    const idx = Math.round(m.el.scrollLeft / m.step);
     setActive(Math.max(0, Math.min(photos.length - 1, idx)));
   };
 
-  const scrollByCard = (dir: -1 | 1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const firstCard = el.firstElementChild as HTMLElement | null;
-    const step = (firstCard?.offsetWidth ?? 480) + 16;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  const scrollByCard = (dir: -1 | 1, loop = false) => {
+    const m = getMetrics();
+    if (!m || m.maxScroll <= 0) return;
+    const { el, step, maxScroll } = m;
+
+    if (dir === 1) {
+      if (el.scrollLeft >= maxScroll - 12) {
+        if (loop) el.scrollTo({ left: 0, behavior: "smooth" });
+        return;
+      }
+      const next = el.scrollLeft + step;
+      // Avoid a tiny awkward leftover scroll on the final step
+      const target = maxScroll - next < step * 0.45 ? maxScroll : next;
+      el.scrollTo({ left: target, behavior: "smooth" });
+    } else {
+      const prev = Math.max(0, el.scrollLeft - step);
+      const target = prev < step * 0.45 ? 0 : prev;
+      el.scrollTo({ left: target, behavior: "smooth" });
+    }
   };
 
   useEffect(() => {
@@ -33,14 +57,8 @@ export default function HomeFilmstrip({ photos }: { photos: Photo[] }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
       if (paused.current || drag.current.active) return;
-      const el = trackRef.current;
-      if (!el) return;
-      const firstCard = el.firstElementChild as HTMLElement | null;
-      const step = (firstCard?.offsetWidth ?? 480) + 16;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 24;
-      if (atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
-      else el.scrollBy({ left: step, behavior: "smooth" });
-    }, 2200);
+      scrollByCard(1, true);
+    }, 2600);
     return () => window.clearInterval(id);
   }, [photos.length]);
 
