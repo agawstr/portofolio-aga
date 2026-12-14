@@ -15,11 +15,11 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-line/60">
-        <div className="grid lg:min-h-[calc(100vh-4rem)] lg:grid-cols-12">
-          <div className="order-last flex flex-col justify-between px-6 py-12 sm:px-10 md:py-20 lg:order-first lg:col-span-7 lg:py-24 lg:pl-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))] lg:pr-12">
+        <div className="grid lg:h-[calc(100vh-4rem)] lg:min-h-[620px] lg:max-h-[860px] lg:grid-cols-12">
+          <div className="order-last flex flex-col justify-between px-6 py-8 sm:px-10 md:py-12 lg:order-first lg:col-span-7 lg:py-12 lg:pl-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))] lg:pr-12">
             <div className="my-auto">
-              <p className="rise mb-6 font-mono text-xs uppercase tracking-[0.18em] text-muted">{profile.label}</p>
-              <h1 className="font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+              <p className="rise mb-4 font-mono text-xs uppercase tracking-[0.18em] text-muted md:mb-6">{profile.label}</p>
+              <h1 className="font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-6xl xl:text-7xl">
                 {["I", "build", "web", "apps,"].map((w, i) => (
                   <span key={w} className="mr-[0.26em] -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                     <span className="word-rise" style={{ animationDelay: `${i * 55}ms` }}>{w}</span>
@@ -44,8 +44,8 @@ export default function Home() {
                   </span>
                 </span>
               </h1>
-              <p className="rise rise-3 mt-6 max-w-xl leading-relaxed text-muted md:mt-8">{profile.intro}</p>
-              <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-6 md:mt-10">
+              <p className="rise rise-3 mt-5 max-w-xl leading-relaxed text-muted md:mt-7">{profile.intro}</p>
+              <div className="rise rise-4 mt-6 flex flex-wrap items-center gap-5 md:mt-8">
                 <Button href="/projects">Explore My Projects</Button>
                 <Link href="/photography" className="group inline-flex select-none items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-accent">
                   View Photography
@@ -53,13 +53,13 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="rise rise-4 mt-12 flex items-center justify-between border-t border-line/60 pt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted lg:mt-16">
+            <div className="rise rise-4 mt-8 flex items-center justify-between border-t border-line/60 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted lg:mt-8">
               <span>{profile.location}</span>
               <span>FILKOM UB</span>
             </div>
           </div>
 
-          <div className="order-first relative h-[48vh] min-h-[320px] w-full overflow-hidden bg-[#0b0a09] lg:order-last lg:col-span-5 lg:h-auto lg:min-h-full">
+          <div className="order-first relative h-[40vh] min-h-[280px] w-full overflow-hidden bg-[#0b0a09] lg:order-last lg:col-span-5 lg:h-full lg:min-h-0">
             <Image
               src="/images/photography/concert/concert-06.webp"
               alt="Concert silhouette at The 6th Manoover in Semarang by Damar Tyaga Wistara"
@@ -69,16 +69,16 @@ export default function Home() {
               sizes="(min-width:1024px) 42vw, 100vw"
               className="object-cover object-center"
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-4 sm:inset-6">
               <span className="absolute left-0 top-0 h-3.5 w-3.5 border-l border-t border-white/75" />
               <span className="absolute right-0 top-0 h-3.5 w-3.5 border-r border-t border-white/75" />
               <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b border-l border-white/75" />
               <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b border-r border-white/75" />
             </span>
-            <p className="pointer-events-none absolute bottom-6 left-6 right-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 sm:bottom-8 sm:left-8 sm:right-8">
-              <span>FRAME 01</span>
-              <span className="truncate pl-4 text-right">The 6th Manoover · Semarang (2025)</span>
+            <p className="pointer-events-none absolute bottom-6 left-7 right-7 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 sm:bottom-8 sm:left-9 sm:right-9 sm:tracking-[0.18em]">
+              <span className="shrink-0 whitespace-nowrap">FRAME 01</span>
+              <span className="truncate text-right">The 6th Manoover · Semarang (2025)</span>
             </p>
           </div>
         </div>
